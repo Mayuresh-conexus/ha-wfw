@@ -1,0 +1,192 @@
+================================================================================
+ HEALTHAPP ADMIN - SOURCE CODE REPOSITORY INFORMATION
+ Client Handover Document (2 of 3)
+ Generated: 29 July 2026
+================================================================================
+
+
+1. REPOSITORY LOCATION
+--------------------------------------------------------------------------------
+
+  Platform            : GitHub
+  Repository URL      : https://github.com/Mayuresh-conexus/ha-wfw
+  Clone (HTTPS)       : https://github.com/Mayuresh-conexus/ha-wfw.git
+  Clone (SSH)         : git@github.com:Mayuresh-conexus/ha-wfw.git
+  Remote name         : origin
+  Visibility          : Private  (client must be granted access - see section 6)
+
+  Project name        : HealthApp Admin ("ha-wfw")
+  Application type    : Laravel 10 + Filament 3 healthcare administration panel
+                        with a REST API consumed by a volunteer mobile app.
+
+
+2. BRANCHES
+--------------------------------------------------------------------------------
+
+  ------------------------------------------------------------------------------
+  BRANCH        ROLE                     LAST COMMIT   DATE          STATUS
+  ------------------------------------------------------------------------------
+  main          PRODUCTION / DEFAULT     1b73869       07 Nov 2025   Behind
+  staging       LATEST / PRE-PRODUCTION  285ac23       09 Jul 2026   Most current
+  dev-digu      Developer branch         a56adfa       02 Jan 2026   Stale
+  dev           Legacy dev branch        7de72e8       29 Sep 2025   Stale
+  ------------------------------------------------------------------------------
+
+  PRODUCTION BRANCH      : main
+                           This is the repository default branch
+                           (origin/HEAD -> origin/main).
+
+  LATEST / ACTIVE BRANCH : staging
+                           Head commit: 285ac23
+                           "Consolidate record page: shared medication file,
+                            unified comments, schedule call"
+                           Committed 09 Jul 2026 14:09:21 +0530
+
+
+  *** IMPORTANT - ACTION REQUIRED **************************************
+
+  The 'staging' branch is 143 commits AHEAD of 'main', and 'main' has
+  1 commit that is not in 'staging'.
+
+  All development from November 2025 through July 2026 lives on 'staging'
+  and has NOT been merged into 'main'. This includes the entire clinical
+  records rework, the Zoom scheduled-call feature, two-factor
+  authentication, the operations dashboard, activity logging, soft
+  deletes and the performance indexes.
+
+  Therefore: 'main' is the nominal production branch, but 'staging'
+  contains the current, deployable version of the application.
+
+  Before or immediately after handover, one of the following should be
+  agreed with the client:
+
+    (a) Merge 'staging' into 'main' via a pull request, resolving the
+        single divergent commit on 'main', and thereafter treat 'main'
+        as the deployed production branch; or
+
+    (b) Formally adopt 'staging' as the production branch and update
+        the GitHub default branch setting accordingly.
+
+  Option (a) is recommended, as it restores the conventional
+  main = production convention.
+
+  **********************************************************************
+
+
+3. RECOMMENDED BRANCHING WORKFLOW (GOING FORWARD)
+--------------------------------------------------------------------------------
+
+  main       Production. Protected. Deployable at all times.
+             Only updated by pull request from 'staging'.
+
+  staging    Integration / pre-production. Feature branches merge here
+             first and are verified before promotion to 'main'.
+
+  feature/*  One short-lived branch per feature or fix, branched from
+             'staging' and merged back by pull request.
+
+  Suggested GitHub branch protection on 'main':
+    - Require a pull request before merging
+    - Require at least one approving review
+    - Prevent force pushes and branch deletion
+
+
+4. REPOSITORY HISTORY
+--------------------------------------------------------------------------------
+
+  First commit        : 29 September 2025 ("first commit")
+  Latest commit       : 09 July 2026 (staging)
+  Total commits       : 145 (on staging)
+  Active development  : approximately 9.5 months
+
+  Contributors:
+    Mayuresh-conexus       <mayuresh.mhatre@conexus-ns.com>     141 commits
+    DigambarShingate3120   <digambar.shingate@conexus-ns.com>     5 commits
+
+
+5. GETTING THE CODE
+--------------------------------------------------------------------------------
+
+  Clone the repository and check out the current version:
+
+      git clone https://github.com/Mayuresh-conexus/ha-wfw.git
+      cd ha-wfw
+      git checkout staging
+
+  To review what is not yet in production:
+
+      git log --oneline origin/main..origin/staging
+
+  Full local installation instructions are in the Technical
+  Documentation (technical-documentation.pdf, section "Local Setup").
+
+
+6. HANDOVER CHECKLIST - REPOSITORY ACCESS
+--------------------------------------------------------------------------------
+
+  The following must be transferred to the client. Tick each item once
+  completed and confirmed by the client.
+
+  [ ] Client GitHub account(s) added as collaborators, or repository
+      transferred to a client-owned GitHub organisation
+      (GitHub > Settings > Collaborators, or Settings > Transfer ownership)
+
+  [ ] Client granted Admin role on the repository
+
+  [ ] Repository default branch confirmed with client (see section 2)
+
+  [ ] Branch protection rules configured on the production branch
+
+  [ ] Outgoing developer accounts removed after the client confirms
+      they have full access
+
+  [ ] Production server deploy keys / access tokens rotated
+
+  [ ] A copy of the production .env file handed over securely
+      (NOT via email or the repository - use a password manager or an
+      encrypted channel). See the Technical Documentation for the full
+      list of required environment variables.
+
+  [ ] Third-party credentials handed over and rotated:
+        - Database username / password
+        - SMTP mail account
+        - Zoom Server-to-Server OAuth app
+          (ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET)
+        - AWS keys, if S3 storage is used
+
+  [ ] Production database backup provided to the client
+
+
+7. REPOSITORY HYGIENE - RECOMMENDED CLEANUP
+--------------------------------------------------------------------------------
+
+  The following files are committed at the repository root but are
+  development artefacts, not application code. They should be deleted
+  or added to .gitignore before the repository is handed over:
+
+      panel_trace.txt
+      isolated_trace.txt
+      executed_register.txt
+      lastupdatestatus.txt
+      docx_content.txt
+      docx_content_utf8.txt
+      happ (3).sql                  <- database dump; review for real data
+      HealthApp_Audit_Report.docx
+      config/filament.php.old       <- stale Filament v2 config, unused
+
+  IMPORTANT: "happ (3).sql" is a SQL dump committed to source control.
+  It must be reviewed for real patient data or credentials before the
+  repository is shared. If it contains production data, it should be
+  removed from the repository history, not merely deleted.
+
+  Also note: the environment template file is named "env.example"
+  (no leading dot). Laravel and Composer expect ".env.example", so the
+  automatic .env bootstrap on install does not run. Renaming the file
+  to ".env.example" is recommended.
+
+
+================================================================================
+ END OF DOCUMENT
+ See also:  technical-documentation.pdf / .html   (architecture & operations)
+            user-guide.pdf / .html                (day-to-day usage)
+================================================================================

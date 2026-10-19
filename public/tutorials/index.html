@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthApp Video Tutorials</title>
+<script>/* served at /tutorials: make sure relative video paths resolve under /tutorials/ */
+if (location.protocol !== 'file:' && !location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--ink:#0f1c2a;--muted:#5b6b7b;--line:#e3e8ee;--brand:#093E62;--brand-ink:#fff;--accent:#F98713;--accent-soft:#fff3e6;--tip:#f1f6fa;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c141c;--surface:#131e29;--ink:#e6edf3;--muted:#93a4b5;--line:#243444;--brand:#5aa7dc;--brand-ink:#06121c;--accent:#F9A54A;--accent-soft:#2a1d0f;--tip:#17263a;--code:#1b2b3b}}
+:root[data-theme="dark"]{--bg:#0c141c;--surface:#131e29;--ink:#e6edf3;--muted:#93a4b5;--line:#243444;--brand:#5aa7dc;--brand-ink:#06121c;--accent:#F9A54A;--accent-soft:#2a1d0f;--tip:#17263a;--code:#1b2b3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:.88em;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,#062a43,#093E62 60%,#0d4f7c);color:#fff;padding:56px 0 44px}
+.hero .k{color:#F9A54A;text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+.hero p{max-width:720px;color:rgba(255,255,255,.82);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:14px;color:rgba(255,255,255,.9)}
+.progress{margin-top:18px;font-size:14px;color:rgba(255,255,255,.8)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card .lead{color:var(--muted);margin:0 0 16px}
+.flow-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.node{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:500}
+.node:hover{border-color:var(--accent)}
+.num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:13px}
+.arrow{color:var(--muted)}
+.start{margin-top:6px;color:var(--muted);font-size:14px}
+.module{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0;scroll-margin-top:16px}
+.mod-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mod-head h2{margin:0;font-size:24px;letter-spacing:-.01em;flex:1 1 auto}
+.badge{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:8px;padding:4px 10px}
+.len{color:var(--muted);font-size:14px}
+.watched{color:#1f8a4c;font-size:14px;font-weight:600}
+.summary{color:var(--muted);margin:8px 0 18px}
+.mod-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px}
+@media (max-width:900px){.mod-grid{grid-template-columns:1fr}}
+video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+.chapters{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.chapters button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chapters button:hover{border-color:var(--accent)}
+.chapters .ts{font-variant-numeric:tabular-nums;font-size:12px;background:var(--surface);border-radius:999px;padding:1px 7px;color:var(--muted)}
+.doc h3{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
+.doc h3:not(:first-child){margin-top:22px}
+.steps{padding-left:22px;margin:0}
+.steps li{margin:0 0 8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:520px){td:first-child{white-space:normal}}
+.tip{background:var(--tip);border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tip p{margin:4px 0 0;font-size:15px}
+.links{list-style:none;padding:0;margin:0}
+.links li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0}
+.links a{display:inline-flex;gap:8px;align-items:center;font-weight:600;text-decoration:none}
+.links span:last-child{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;padding:10px 0 50px}
+.theme{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.hero{position:relative}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="theme" id="theme" type="button">Theme</button>
+  <div class="wrap">
+    <div class="k">HealthApp Admin · Team handover</div>
+    <h1>Video tutorials</h1>
+    <p>Eight short narrated walkthroughs, one per module, each paired with a written quick reference. Watch them in order: each video builds on data created in the one before.</p>
+    <div class="meta">
+      <span>8 videos</span><span>18 minutes in total</span>
+      <span>Verified 19 October 2026</span><span>staging @ 285ac23</span>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <h2>How the modules connect</h2>
+    <p class="lead">Set-up flows left to right: people first, then where they work, then what they record. Start with <a href="#v1">Video 1 · Welcome &amp; tour</a>.</p>
+    <div class="flow-row"><a class="node" href="#v2"><span class="num">2</span><span>Users &amp; roles</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" href="#v3"><span class="num">3</span><span>Programmes &amp; projects</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" href="#v4"><span class="num">4</span><span>Reference data</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" href="#v5"><span class="num">5</span><span>Questionnaire</span></a></div><div class="flow-row"><a class="node" href="#v6"><span class="num">6</span><span>Patients</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" href="#v7"><span class="num">7</span><span>Clinical records</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" href="#v8"><span class="num">8</span><span>Video calls</span></a></div>
+    <p class="start">Every step on this page was performed in the real application while the videos were recorded, using a demo database.</p>
+  </div>
+  
+<section class="module" id="v1" data-n="1">
+  <header class="mod-head">
+    <span class="badge">Video 1</span>
+    <h2>Welcome &amp; tour of the panel</h2>
+    <span class="len">2:22</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">Sign in, find your way around, and learn the list screen that every area shares.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/01-welcome-and-tour.jpg" data-n="1">
+        <source src="videos/01-welcome-and-tour.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="14.6"><span class="ts">0:14</span>Signing in</button></li><li><button data-t="31.61"><span class="ts">0:31</span>Operations Console</button></li><li><button data-t="64.94"><span class="ts">1:04</span>The sidebar</button></li><li><button data-t="77.03"><span class="ts">1:17</span>List screens</button></li><li><button data-t="93.79"><span class="ts">1:33</span>Searching</button></li><li><button data-t="99.59"><span class="ts">1:39</span>Editing</button></li><li><button data-t="110.52"><span class="ts">1:50</span>Inactive vs delete</button></li><li><button data-t="121.93"><span class="ts">2:01</span>User menu</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li>Open your site address followed by <code>/admin</code> and sign in with the email and password from your administrator.</li><li>The <b>Console</b> is your home screen: live overview cards, 12-month trends, then recent records and upcoming calls. It refreshes on its own.</li><li>The <b>sidebar</b> lists every area your role can access; the number beside each item is how many entries it holds.</li><li>On any list: <b>New</b> creates, the search box filters as you type, the funnel opens filters, the columns button shows or hides columns. Click a column heading to sort.</li><li>Simple areas (Specialities, Programs, Projects, Symptoms, Medicines) edit in a pop-up; larger ones (Patients, Records, Questions, Users) open a full page.</li><li>Your avatar (top right) opens <b>Profile</b> and <b>Sign out</b>.</li></ol>
+      
+      <div class="tip"><b>Sign-in limit</b><p>Five attempts every ten minutes. If locked out, wait ten minutes or use <i>Forgot password?</i></p></div><div class="tip"><b>Prefer Inactive</b><p>Setting an item to Inactive hides it from selection lists but keeps existing records working. Deletion cannot be undone from the panel.</p></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="module" id="v2" data-n="2">
+  <header class="mod-head">
+    <span class="badge">Video 2</span>
+    <h2>Users, roles &amp; your account</h2>
+    <span class="len">2:51</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">Create accounts for clinicians and volunteers, understand roles, and keep your own account secure.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/02-users-roles-account.jpg" data-n="2">
+        <source src="videos/02-users-roles-account.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="10.09"><span class="ts">0:10</span>Users list</button></li><li><button data-t="18.66"><span class="ts">0:18</span>The five roles</button></li><li><button data-t="34.62"><span class="ts">0:34</span>Creating a GP</button></li><li><button data-t="75.82"><span class="ts">1:15</span>Creating a volunteer</button></li><li><button data-t="113.39"><span class="ts">1:53</span>Deactivating an account</button></li><li><button data-t="125.58"><span class="ts">2:05</span>Roles &amp; permissions</button></li><li><button data-t="151.01"><span class="ts">2:31</span>Your profile</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li>Go to <b>Users</b> (under Filament Shield) and click <b>New user</b>.</li><li>Enter <b>Name</b>, <b>Email</b> and optionally <b>Mobile</b>.</li><li>Set an initial <b>Password</b>: at least 12 characters with upper and lower case letters, a number and a symbol. Passwords found in public breaches are rejected.</li><li>Choose one or more <b>Roles</b>. This decides everything the person can see and do.</li><li>For a volunteer, use <b>Doctors / GP</b> to link the clinicians who review their patients.</li><li>Leave <b>Active Status</b> on and click <b>Create</b>.</li></ol>
+      <table><thead><tr><th>Role</th><th>What they do</th></tr></thead><tbody><tr><td>Super admin</td><td>Full access to everything, including roles and permissions.</td></tr><tr><td>Admin</td><td>Day-to-day administration: programmes, projects, patients, records, users.</td></tr><tr><td>Doctor</td><td>Reviews clinical records, sets patient status, prescribes, joins video calls.</td></tr><tr><td>GP</td><td>General practitioner attached to projects; reviews records and takes calls.</td></tr><tr><td>Volunteer</td><td>Works in the field on the mobile app; does not use this panel.</td></tr></tbody></table>
+      <div class="tip"><b>Deactivate, don’t delete</b><p>When someone leaves, switch Active Status off. Access stops immediately and their name stays on the records and comments they created.</p></div><div class="tip"><b>Changing a role</b><p>Permission changes apply instantly to everyone with that role. Create a new role and move one person across to test first.</p></div>
+      <h3>Connects to</h3><ul class="links"><li><a href="#v3"><span class="num">3</span>Programmes &amp; projects</a><span>Volunteers and GPs are assigned to projects</span></li><li><a href="#v7"><span class="num">7</span>Clinical records</a><span>Roles decide who appears in a record’s care-team lists</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="v3" data-n="3">
+  <header class="mod-head">
+    <span class="badge">Video 3</span>
+    <h2>Programmes &amp; projects</h2>
+    <span class="len">1:53</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">A programme is the initiative; a project is that programme running in one place, for a set period, with a named team.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/03-programmes-projects.jpg" data-n="3">
+        <source src="videos/03-programmes-projects.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="9.29"><span class="ts">0:09</span>Creating a programme</button></li><li><button data-t="33.44"><span class="ts">0:33</span>Creating a project</button></li><li><button data-t="45.97"><span class="ts">0:45</span>Doctors / GP</button></li><li><button data-t="55.5"><span class="ts">0:55</span>Volunteer</button></li><li><button data-t="65.43"><span class="ts">1:05</span>Dates, budget, programme</button></li><li><button data-t="77.12"><span class="ts">1:17</span>Location</button></li><li><button data-t="93.63"><span class="ts">1:33</span>Missing project checklist</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li><b>Programs → New Program</b>: enter the name, set Status to <b>Active</b>, add a description, click <b>Create</b>.</li><li><b>Projects → New Project</b>: enter the name and set Status to Active.</li><li>Add the clinicians under <b>Doctors / GP</b> (several allowed) and choose the field <b>Volunteer</b>.</li><li>Set <b>Start</b> and <b>End Date</b>, an optional <b>Budget</b>, and link the <b>Program</b>.</li><li>Choose <b>Country → State → City</b> (required; each list narrows the next). Use <b>Other City</b> if it isn’t listed.</li><li>Click <b>Create</b>.</li></ol>
+      
+      <div class="tip"><b>The volunteer field matters</b><p>The volunteer named on a project is the person whose mobile app shows that project.</p></div><div class="tip"><b>“My project is missing from the app”</b><p>Check: the volunteer is named on the project, the project is Active, and their user account is Active.</p></div><div class="tip"><b>Adding several</b><p><i>Create &amp; create another</i> saves and reopens a blank form.</p></div>
+      <h3>Connects to</h3><ul class="links"><li><a href="#v2"><span class="num">2</span>Users &amp; roles</a><span>The care team must already have user accounts</span></li><li><a href="#v7"><span class="num">7</span>Clinical records</a><span>Records are linked to a project and programme</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="v4" data-n="4">
+  <header class="mod-head">
+    <span class="badge">Video 4</span>
+    <h2>Clinical reference data</h2>
+    <span class="len">2:00</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">The shared vocabulary the questionnaire and records rely on: specialities, body sections, symptoms and medicines.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/04-clinical-reference-data.jpg" data-n="4">
+        <source src="videos/04-clinical-reference-data.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="13.96"><span class="ts">0:13</span>Specialities</button></li><li><button data-t="31.43"><span class="ts">0:31</span>Body sections</button></li><li><button data-t="44.25"><span class="ts">0:44</span>Symptoms</button></li><li><button data-t="62.32"><span class="ts">1:02</span>The Critical flag</button></li><li><button data-t="72.83"><span class="ts">1:12</span>Medicines</button></li><li><button data-t="100.12"><span class="ts">1:40</span>Inactive vs delete</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li><b>Specialities → New Speciality</b>: a name and a status.</li><li>Body sections group symptoms. They are not in the sidebar; open <code>/admin/body-sections</code>.</li><li><b>Symptoms → New Symptom</b>: name, <b>Body Sections</b>, optional <b>Tag</b>, Active, and <b>Critical</b> (Yes flags it for urgent clinical attention).</li><li><b>Medicines → New medicine</b>: link one or more <b>Symptoms</b>, then name, type (tablet, syrup, capsule), dosage, and <b>Is active</b>.</li></ol>
+      
+      <div class="tip"><b>Why link medicines to symptoms?</b><p>It lets the system suggest relevant medicines when a clinician reviews a record for those symptoms.</p></div><div class="tip"><b>Check before adding</b><p>Search first: adding a symptom with an existing name creates a confusing duplicate.</p></div>
+      <h3>Connects to</h3><ul class="links"><li><a href="#v5"><span class="num">5</span>Questionnaire</a><span>Questions belong to a symptom</span></li><li><a href="#v7"><span class="num">7</span>Clinical records</a><span>Clinicians pick medicines on a record</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="v5" data-n="5">
+  <header class="mod-head">
+    <span class="badge">Video 5</span>
+    <h2>Building the triage questionnaire</h2>
+    <span class="len">2:19</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">Build the branching questionnaire volunteers follow on the mobile app: each answer leads to another question or ends the flow.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/05-triage-questionnaire.jpg" data-n="5">
+        <source src="videos/05-triage-questionnaire.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="11.23"><span class="ts">0:11</span>Questions list</button></li><li><button data-t="19.48"><span class="ts">0:19</span>Plan the flow</button></li><li><button data-t="32.36"><span class="ts">0:32</span>Build backwards</button></li><li><button data-t="43.64"><span class="ts">0:43</span>Category, symptom, index</button></li><li><button data-t="60.81"><span class="ts">1:00</span>Answers &amp; next question</button></li><li><button data-t="79.88"><span class="ts">1:19</span>The opening question</button></li><li><button data-t="99.93"><span class="ts">1:39</span>Linking a branch</button></li><li><button data-t="119.88"><span class="ts">1:59</span>Tips for big flows</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li>Sketch the flow first. You can only link to a question that already exists, so create the <b>last</b> questions first.</li><li><b>Questions → New question</b>: choose <b>Gender / Category</b> (Male, Female or Child), the <b>Symptom</b>, and the <b>Question Index</b> (its order).</li><li>Write the <b>Question</b> in the editor.</li><li>Under <b>Answers</b>, enter each <b>Answer Option</b>; click <b>Add to answers</b> for more.</li><li>For each answer, set <b>Next Question</b>, or leave <i>None (End Flow)</i>. The list only offers questions for the same symptom.</li><li>Keep Status Active and click <b>Create</b>.</li></ol>
+      
+      <div class="tip"><b>Avoid loops and dead ends</b><p>Create all questions first, then go back and set the Next Question links.</p></div>
+      <h3>Connects to</h3><ul class="links"><li><a href="#v4"><span class="num">4</span>Reference data</a><span>Each question belongs to a symptom</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="v6" data-n="6">
+  <header class="mod-head">
+    <span class="badge">Video 6</span>
+    <h2>Managing patients</h2>
+    <span class="len">1:49</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">Register and maintain patients: required details, vital signs, test results and documents.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/06-patients.jpg" data-n="6">
+        <source src="videos/06-patients.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="10.96"><span class="ts">0:10</span>List, search &amp; export</button></li><li><button data-t="22.11"><span class="ts">0:22</span>Required fields</button></li><li><button data-t="40.1"><span class="ts">0:40</span>Clinical context</button></li><li><button data-t="52.39"><span class="ts">0:52</span>Tests &amp; uploads</button></li><li><button data-t="65.48"><span class="ts">1:05</span>Vital signs</button></li><li><button data-t="76.81"><span class="ts">1:16</span>Saving</button></li><li><button data-t="88.07"><span class="ts">1:28</span>Finding a patient</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li><b>Patients → New patient</b>. Required: <b>Name</b>, <b>Filenumber</b> (unique), <b>Gender</b>, <b>Preferred Physician</b>.</li><li>Add contact details, date of birth, <b>Reason To Visit</b> and <b>Family Health Reason</b>.</li><li>Record test results as text and attach the documents: drag a file onto a box or click <b>Browse</b> (images or PDF, up to 5 MB).</li><li>Enter vital signs: blood pressure, heart rate, temperature, oxygen saturation, height and weight (with units).</li><li>Set lifestyle answers, keep Status Active, click <b>Create</b>.</li><li>Use <b>Export patients</b> on the list for a CSV you can open in Excel.</li></ol>
+      
+      <div class="tip"><b>File numbers</b><p>Must be unique. Agree a numbering convention before you start.</p></div><div class="tip"><b>Preferred Physician</b><p>Records whether the patient prefers a male or a female clinician.</p></div>
+      <h3>Connects to</h3><ul class="links"><li><a href="#v7"><span class="num">7</span>Clinical records</a><span>A record starts by choosing the patient</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="v7" data-n="7">
+  <header class="mod-head">
+    <span class="badge">Video 7</span>
+    <h2>Clinical records</h2>
+    <span class="len">2:31</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">A record is one clinical encounter. Everything from the earlier modules comes together here.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/07-clinical-records.jpg" data-n="7">
+        <source src="videos/07-clinical-records.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="11.68"><span class="ts">0:11</span>Records list</button></li><li><button data-t="21.4"><span class="ts">0:21</span>Choosing the patient</button></li><li><button data-t="29.36"><span class="ts">0:29</span>Patient Summary</button></li><li><button data-t="37.71"><span class="ts">0:37</span>Care team</button></li><li><button data-t="53.5"><span class="ts">0:53</span>Project &amp; programme</button></li><li><button data-t="65.29"><span class="ts">1:05</span>Medicines</button></li><li><button data-t="71.32"><span class="ts">1:11</span>Status</button></li><li><button data-t="83.03"><span class="ts">1:23</span>Notes &amp; saving</button></li><li><button data-t="95.54"><span class="ts">1:35</span>Record panels</button></li><li><button data-t="102.49"><span class="ts">1:42</span>Prescriptions</button></li><li><button data-t="122.44"><span class="ts">2:02</span>Comments</button></li><li><button data-t="136.67"><span class="ts">2:16</span>Treatment complete</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li><b>Records → New record</b>. Choose the <b>Patient</b> (the only required field); open <b>Patient Summary</b> to see their details and documents.</li><li>Assign <b>Doctors</b>, <b>GP</b> and <b>Volunteer</b>. Each list only offers people with that role.</li><li>Link the <b>Project</b> and <b>Program</b>, select <b>Medicines</b>, and set the <b>Status</b>.</li><li>Add <b>Record Type</b>, <b>Notes</b> and any <b>Attachments</b>, then click <b>Create</b>.</li><li>On the saved record, use the panels below the form: <b>Prescriptions → New record prescription</b> and <b>Comment → Add Comment</b>.</li><li>When care is finished, use <b>Mark Treatment Complete</b> at the top of the page.</li></ol>
+      <table><thead><tr><th>Status</th><th>Use it when</th></tr></thead><tbody><tr><td>Normal</td><td>Nothing of concern found.</td></tr><tr><td>Critical</td><td>Urgent clinical attention is needed.</td></tr><tr><td>Medicine Prescribed</td><td>Medication has been prescribed.</td></tr><tr><td>Required Specialist Doctor</td><td>The case needs referral to a specialist.</td></tr><tr><td>No Treatment Required</td><td>Reviewed; no treatment necessary.</td></tr><tr><td>Required Additional Reports</td><td>Waiting on further tests or documents.</td></tr><tr><td>Video call Scheduled</td><td>A consultation has been arranged (set automatically when a call is booked).</td></tr><tr><td>Treatment Complete</td><td>The episode of care is finished.</td></tr></tbody></table>
+      <div class="tip"><b>Use comments, not email</b><p>Comments keep the hand-over conversation attached to the record.</p></div><div class="tip"><b>Panels load as you scroll</b><p>Calls, Prescriptions and Comment appear below the form once you scroll down.</p></div>
+      <h3>Connects to</h3><ul class="links"><li><a href="#v6"><span class="num">6</span>Patients</a><span>The patient</span></li><li><a href="#v3"><span class="num">3</span>Programmes &amp; projects</a><span>The project and programme</span></li><li><a href="#v2"><span class="num">2</span>Users &amp; roles</a><span>The care team</span></li><li><a href="#v4"><span class="num">4</span>Reference data</a><span>The medicine catalogue</span></li><li><a href="#v8"><span class="num">8</span>Video calls</a><span>Calls are booked from the record</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="v8" data-n="8">
+  <header class="mod-head">
+    <span class="badge">Video 8</span>
+    <h2>Video consultations &amp; follow-up</h2>
+    <span class="len">1:46</span>
+    <span class="watched" hidden>✓ Watched</span>
+  </header>
+  <p class="summary">Book a Zoom consultation from a record; the system creates the meeting and notifies everyone.</p>
+  <div class="mod-grid">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="videos/08-video-consultations.jpg" data-n="8">
+        <source src="videos/08-video-consultations.mp4" type="video/mp4">
+      </video>
+      <ol class="chapters"><li><button data-t="9.81"><span class="ts">0:09</span>Open the record</button></li><li><button data-t="17.06"><span class="ts">0:17</span>Schedule Call</button></li><li><button data-t="20.28"><span class="ts">0:20</span>Participants</button></li><li><button data-t="28.46"><span class="ts">0:28</span>Date, time, room</button></li><li><button data-t="36.47"><span class="ts">0:36</span>What happens next</button></li><li><button data-t="57.15"><span class="ts">0:57</span>If Zoom is unavailable</button></li><li><button data-t="73.79"><span class="ts">1:13</span>All scheduled calls</button></li><li><button data-t="83.39"><span class="ts">1:23</span>Console</button></li><li><button data-t="91.43"><span class="ts">1:31</span>Series wrap-up</button></li></ol>
+    </div>
+    <div class="doc">
+      <h3>Steps</h3>
+      <ol class="steps"><li>Open the patient’s record and click <b>Schedule Call</b> (top right).</li><li>Patient and volunteer are filled in from the record. Choose the <b>GP / Doctor</b>.</li><li>Set <b>Schedule Date</b>, <b>Start Time</b>, <b>End Time</b> and a <b>Room Name</b>, then <b>Submit</b>.</li><li>Automatically: a Zoom meeting is created and stored on the call, an email goes to patient, volunteer and clinician, and the record status becomes <i>Video call Scheduled</i> unless a more specific status is already set.</li><li>See every call at <code>/admin/scheduled-calls</code> (not in the sidebar) and upcoming ones on the Console.</li></ol>
+      
+      <div class="tip"><b>No link or email?</b><p>The booking is always saved. A missing link or email usually means a Zoom or mail setting needs attention; report it to technical support.</p></div>
+      <h3>Connects to</h3><ul class="links"><li><a href="#v7"><span class="num">7</span>Clinical records</a><span>Calls are booked from a record</span></li><li><a href="#v1"><span class="num">1</span>Welcome &amp; tour</a><span>Upcoming calls appear on the Console</span></li></ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  Videos were recorded automatically with Playwright and narrated with a neural voice. To re-record after UI changes, see <code>handover-documentation/video-tutorials/tooling/README.md</code>.
+</footer>
+<script>
+const CUES = {"1":[[0.078,2.011,"Welcome to HealthApp Admin."],[2.011,10.677,"In this short series, you’ll learn how to run the whole platform, from setting up a programme, to reviewing clinical records and booking video consultations."],[10.677,14.09,"This first video is a quick tour, so you know your way around."],[14.648,21.857,"Everything starts at your site’s address, followed by slash admin. Enter the email address and password your administrator gave you."],[22.419,26.864,"For security, sign-in is limited to five attempts every ten minutes."],[26.864,31.106,"If you ever forget your password, the reset link emails you a new one."],[31.664,34.751,"This is the Operations Console, your home screen."],[34.751,43.104,"The overview cards show live figures, like total patients, new registrations, active projects, scheduled calls, and the size of your care team."],[43.104,46.025,"They refresh on their own, so there’s no need to reload."],[46.591,53.512,"Below that, the trend charts show patient registrations and clinical records logged over the last twelve months."],[54.073,61.33,"Further down, Clinical Operations shows the case mix, volunteer workload, the most recent records, and upcoming calls."],[61.33,64.431,"These panels are the fastest way into your day’s work."],[64.987,66.667,"On the left is the sidebar."],[66.667,72.857,"It lists every area you can access, and the number beside each one tells you how many items it holds."],[72.857,76.523,"What you see depends on your role, which we’ll cover in the next video."],[77.078,81.667,"Every list screen in the system works the same way, so let’s learn it once."],[81.667,83.169,"Here’s Specialities."],[83.729,86.551,"At the top right, New creates an item."],[86.551,93.282,"The search box filters as you type, the funnel opens filters, and the columns button lets you show or hide columns."],[93.837,95.289,"Let’s search for cardio."],[95.289,99.075,"The table narrows instantly, with no need to press enter."],[99.643,102.213,"Each row has Edit and Delete actions."],[102.213,110.001,"Simpler areas like this one open a quick pop-up, while larger ones, such as patients and records, open a full page."],[110.57,115.77199999999999,"One habit worth building early: set things to Inactive, rather than deleting them."],[115.77199999999999,121.409,"Inactive items disappear from selection lists, but the records that already use them keep working."],[121.977,125.67699999999999,"Finally, your avatar in the top right opens the user menu."],[125.67699999999999,131.133,"From here you can edit your profile, and sign out when you’re done, especially on a shared computer."],[131.698,132.777,"That’s the tour."],[132.777,136.01,"Next up, users, roles, and your account."],[136.01,140.602,"Before anyone else can work in the system, they need an account and the right role."]],"2":[[0.108,3.375,"In this video, we’ll set up the people who use HealthApp."],[3.375,9.589,"We’ll look at the roles, create accounts for a GP and a field volunteer, and see how permissions are controlled."],[10.143,13.578,"Users live under Filament Shield, at the bottom of the sidebar."],[13.578,18.157,"This list shows every account, the roles it holds, and whether it’s active."],[18.708,20.232,"There are five roles."],[20.232,22.672,"Super admins have full access."],[22.672,25.232,"Admins handle day-to-day administration."],[25.232,29.415,"Doctors and GPs review clinical records and take video calls."],[29.415,34.114,"And volunteers work in the field, using the mobile app, rather than this panel."],[34.673,35.981,"Let’s add a GP."],[35.981,40.548,"Click New user, then enter their name, email address, and mobile number."],[40.548,45.007,"The email address is what they’ll sign in with, so it’s worth double-checking."],[45.573,47.59,"Set an initial password."],[47.59,53.575,"It must be at least twelve characters, with upper and lower case letters, a number, and a symbol."],[53.575,57.41,"Passwords that appear in public data breaches are rejected too."],[57.991,60.705,"Now the most important field: Roles."],[60.705,63.938,"This decides everything the person can see and do."],[63.938,65.393,"We’ll choose GP."],[65.929,70.193,"Leave Active Status switched on, so they can sign in, and click Create."],[70.193,75.30199999999999,"As it saves, the system checks the password against known data breaches, so this can take a moment."],[75.87,77.707,"Next, a field volunteer."],[77.707,82.863,"The form is the same, but for volunteers we also link the doctor or GP they work with."],[82.863,91.336,"We’ll enter Ravi Kulkarni’s name, email, mobile number, and a starting password, which he can change from his profile after signing in."],[91.901,97.76400000000001,"Choose the volunteer role, then use Doctors slash GP to link Ravi to Doctor Meera Joshi."],[97.76400000000001,101.12899999999999,"She’s the clinician who’ll review the patients he registers."],[101.697,103.125,"Create the account."],[103.125,108.894,"In the next video, we’ll assign Ravi to a project, which is what makes it appear in his mobile app."],[109.457,112.676,"Back on the list, both new accounts appear with their roles."],[113.443,116.253,"When someone leaves, don’t delete their account."],[116.253,119.33,"Open it and switch Active Status off instead."],[119.33,125.075,"That blocks access immediately, while keeping their name against the records and comments they created."],[125.633,127.266,"Roles are managed here."],[127.266,130.234,"Each one shows how many permissions it carries."],[130.788,134.055,"Opening a role shows its permissions, grouped by area."],[134.055,141.423,"For each area you can allow view, create, update, delete and more, and Select all grants everything in that group."],[141.994,145.357,"Changes take effect immediately for everyone with that role."],[145.357,150.513,"To be safe, create a new role, move one person across, and test it first."],[151.06,152.812,"Finally, your own account."],[152.812,155.397,"Open the avatar menu and choose Profile."],[155.397,159.351,"Here you can update your name, your email address, and your password."],[159.351,163.233,"Leave the password blank if you’re only changing your name or email."],[163.805,169.71699999999998,"Next up, programmes and projects, where Ravi and Doctor Meera get their first assignment."]],"3":[[0.195,3.498,"Programmes and projects are the backbone of HealthApp."],[3.498,8.762,"Patients, clinical records, and the volunteers’ work all attach to them, so they’re set up first."],[9.34,14.902,"A programme is a top-level healthcare initiative, for example, a year-long community wellness drive."],[14.902,16.189,"Let’s create one."],[16.752,22.026,"Give it a name, set the status to Active so it can be used, and add a short description."],[24.58,25.936,"Then click Create."],[25.936,32.931,"Tip: Create and create another saves this one and opens a fresh form, which is handy when you’re adding several."],[33.492,34.824,"Now the project."],[34.824,40.893,"A project is that programme running in a particular place, over a particular period, with a particular team."],[40.893,43.466,"One programme can have many projects."],[46.023,47.369,"Next, the team."],[47.369,50.48,"Doctors slash GP accepts several people."],[50.48,54.987,"We’ll add Doctor Meera Joshi, the GP we created in the previous video."],[55.551,59.756,"Volunteer is the field worker who collects data on the mobile app."],[59.756,64.912,"This one matters: the volunteer named here is the person whose app will show this project."],[65.483,70.949,"Set the start and end dates, an optional budget, and link it to the programme we just created."],[70.949,75.841,"The budget is optional, but it helps when you report on the cost of each field operation."],[77.16499999999999,78.929,"Location is required."],[78.929,82.14,"Choose the country, then the state, then the city."],[82.14,87.018,"Each list narrows as you go, and Other City covers anywhere that isn’t listed."],[87.583,91.871,"Create the project, and it appears in the list, ready for the field team."],[93.68,104.038,"If a volunteer ever says a project is missing from their app, check three things: they’re named as the project’s volunteer, the project is active, and their own user account is active."],[104.604,110.828,"Next up, clinical reference data: the specialities, symptoms, and medicines that the rest of the system relies on."]],"4":[[0.205,8.76,"Reference data is the vocabulary the rest of HealthApp uses: medical specialities, body sections, symptoms, and the medicine catalogue."],[8.76,13.436,"Set it up once, and every form, questionnaire and record draws on it."],[14.007,20.339,"Specialities are the medical disciplines, such as cardiology or paediatrics, used for reference across the system."],[20.339,24.077,"Adding one takes seconds: a name and a status."],[24.077,28.92,"Here, we’ll add pulmonologists, the specialists for lung and breathing conditions."],[31.482,37.357,"Symptoms are grouped by body section, such as head and face, or chest and respiratory."],[37.357,43.739,"Body sections don’t appear in the sidebar; you’ll find them at the address slash admin slash body sections."],[44.301,48.337,"Symptoms drive the questionnaire that volunteers work through on the mobile app."],[48.337,49.527,"Let’s add one."],[50.49,55.608,"Give it a name, choose the body section it belongs to, and optionally add a tag for grouping."],[55.608,59.815,"We’ll call ours Chronic Cough, in the chest and respiratory section."],[62.372,63.511,"Keep it Active."],[63.511,68.511,"The Critical switch flags a symptom for urgent clinical attention whenever a patient reports it."],[68.511,72.105,"A cough on its own isn’t critical, so we’ll leave it set to No."],[72.876,77.621,"Next, the medicine catalogue: the list clinicians choose from when they review a record."],[79.392,82.394,"Each medicine is linked to one or more symptoms."],[82.394,88.428,"That link is what lets the system suggest relevant medicines when a clinician reviews a record for those symptoms."],[88.987,93.55199999999999,"Then enter the name, the type, and the usual dosage, and make sure it’s active."],[93.55199999999999,97.614,"Here, a cough syrup, at ten millilitres per dose."],[100.173,107.106,"A final word on all reference data: if something is no longer needed, set it to Inactive instead of deleting it."],[107.106,112.418,"Deleting can break the records that already point to it, and it can’t be undone from the panel."],[112.991,117.797,"Next up, the triage questionnaire, where our new symptom gets its questions."]],"5":[[0.108,2.545,"Questions form a branching questionnaire."],[2.545,10.707,"The answer a patient gives decides which question comes next, so a volunteer with no clinical training can carry out a structured triage in the field."],[11.275,14.422,"The Questions list is usually the largest in the system."],[14.422,18.965,"Each question shows the symptom it belongs to, and the patient group it applies to."],[19.531,22.113,"Here’s the flow we’ll build for Chronic Cough."],[22.113,25.346,"First, we ask how long the cough has lasted."],[25.346,27.702,"Less than three weeks ends the flow."],[27.702,31.872,"More than three weeks leads to a second question, about coughing up blood."],[32.412,37.53,"Because each answer points to the next question, build from the end of the flow backwards."],[37.53,40.462,"You can only link to a question that already exists."],[40.462,43.131,"So we’ll create the blood question first."],[43.685,50.017,"Gender slash Category decides which patients see this question: male, female, or child."],[50.017,54.632,"Then choose the symptom it belongs to, and its position with Question Index."],[55.514,57.23,"Write the question in the editor."],[57.23,60.295,"You can use bold, lists, and links if you need them."],[60.861,63.875,"Under Answers, add each possible answer."],[63.875,67.782,"For each one, Next Question chooses what to ask next."],[67.782,71.44800000000001,"Both answers here end the flow, so we leave them on None."],[72.024,74.437,"Leave the status Active, and create it."],[74.437,77.947,"The question is saved, ready to be linked from an earlier one."],[79.932,81.81700000000001,"Now the opening question."],[81.81700000000001,86.19200000000001,"Open New question again, and choose the same category and symptom."],[86.19200000000001,89.785,"This time the question index is one, so it’s asked first."],[89.785,93.295,"And the question is: how long have you had the cough?"],[95.846,99.40100000000001,"The first answer, Less than three weeks, ends the flow."],[99.976,104.19200000000001,"The second, More than three weeks, links to the blood question we just created."],[104.19200000000001,108.7,"The list only offers questions for the same symptom, which keeps it short."],[111.25800000000001,113.744,"Create it, and the branch is complete."],[113.744,119.357,"On the mobile app, the volunteer is now guided from one question to the next automatically."],[119.92699999999999,127.461,"A tip for bigger flows: sketch them on paper first, create all the questions, and then go back and set the Next Question links."],[127.461,132.232,"It’s much easier than building them in order, and it avoids loops and dead ends."],[132.796,137.554,"Next up, managing patients: the people this whole system exists to help."]],"6":[[0.118,6.822,"Patients are usually registered by volunteers on the mobile app, but you can add, review and correct them here too."],[6.822,10.464,"In this video, we’ll register a patient from start to finish."],[11.012,14.327,"The Patients list shows the newest patients first."],[14.327,21.574,"Search by name or file number, and use Export patients to download the list as a CSV file you can open in Excel."],[22.156,23.644,"Click New patient."],[23.644,27.983,"Name, file number, gender, and preferred physician are required."],[27.983,33.752,"Each file number must be unique, so agree a numbering convention with your team before you start."],[34.318,38.138,"Add contact details and date of birth, then the patient’s gender."],[40.153,45.584,"Reason to visit, and family health history, give the reviewing clinician context before they open a record."],[47.145,51.89,"Preferred Physician records whether the patient would rather see a male or a female clinician."],[52.443,56.203,"Test results can be typed in, and the original document attached."],[56.203,59.724,"Drag a file onto the box, or click Browse to pick one."],[59.724,63.39,"Images and PDFs up to five megabytes are accepted."],[65.533,74.293,"Further down, record the vital signs: blood pressure, heart rate, temperature, oxygen saturation, height, and weight."],[76.863,80.803,"Add lifestyle details, keep the status Active, and click Create."],[80.803,87.55799999999999,"If a required field is missing, it’s highlighted in red with a message underneath, so you can fix it and save again."],[88.12,90.461,"Asha now appears in the patient list."],[90.461,93.44200000000001,"Searching by her file number finds her instantly."],[95.009,101.858,"Next, we’ll open a clinical record for Asha, where her details, documents and history all come together."],[102.42699999999999,106.848,"Next up, clinical records: where the day-to-day clinical work happens."]],"7":[[0.107,3.698,"A record is a single clinical encounter with a patient."],[3.698,11.162,"This is where the daily clinical work happens: volunteers submit records from the field, and doctors and GPs review them here."],[11.725,14.439,"The Records list shows the newest first."],[14.439,20.869,"Use the filter to see one patient’s complete history, and Export records to download a CSV for reporting."],[21.454,24.721,"Click New record, and start by choosing the patient."],[24.721,26.728,"It’s the only required field."],[26.728,28.843,"Start typing a name to search."],[29.406,31.904,"Choosing a patient loads the Patient Summary."],[31.904,37.204,"Open it to see their details and uploaded documents, so their history is to hand while you work."],[37.763,39.576,"Now assign the care team."],[39.576,45.056,"Each list only offers people who hold that role: doctors, GPs, and the volunteer."],[45.056,52.22,"Here, Doctor Naresh Trehan as the doctor, Doctor Meera Joshi as the GP, and Ravi as the volunteer."],[53.548,58.606,"Link the record to its project and programme, so it counts towards the right field operation."],[58.606,62.609,"Both lists show what we set up in the programmes and projects video."],[65.343,67.504,"Select medicines from the catalogue."],[67.504,70.821,"Here, the cough syrup we added to the catalogue earlier."],[71.373,75.313,"Status tells everyone what needs to happen next, so keep it current."],[75.313,82.524,"The options run from Normal and Critical, through Medicine Prescribed and Required Additional Reports, to Treatment Complete."],[83.078,88.833,"Add a record type, free-text notes, and any attachments, such as scans or lab reports."],[88.833,91.717,"Write notes for the next person who opens the record."],[91.717,93.02799999999999,"Then click Create."],[95.58500000000001,101.977,"Once a record is saved, three panels appear below the form: Calls, Prescriptions, and Comments."],[102.539,105.95,"Open the Prescriptions tab, and click New record prescription."],[105.95,108.186,"A short form opens in a pop-up."],[109.261,114.619,"Add the medicine name, the dosage, how often to take it, and any instructions for the patient."],[114.619,119.92,"Then click Create, and the prescription is listed on the record, for the whole care team to see."],[122.487,125.574,"Comments are a running discussion between the care team."],[125.574,131.439,"Use them to hand a case over, rather than email, so the conversation stays attached to the record."],[131.439,134.167,"Each comment shows who added it, and when."],[136.721,143.50900000000001,"When the episode of care is finished, Mark Treatment Complete at the top of the page sets the final status in one click."],[144.072,149.31,"Next up, video consultations: booking a call with Asha straight from this record."]],"8":[[0.112,5.386,"When a patient needs to speak to a clinician, you can book a video consultation straight from their record."],[5.386,9.292,"HealthApp creates the Zoom meeting and notifies everyone involved."],[9.857,12.258,"Open Asha’s record from the Records list."],[12.258,15.395,"It opens with everything we added in the previous video."],[17.105,19.759,"Click Schedule Call at the top of the page."],[20.33,25.436,"The patient and volunteer are filled in from the record, so usually you can leave them as they are."],[25.436,27.948,"Choose the clinician who will take the call."],[28.514,34.87,"Pick the date, then the start and end time, and give the call a room name, so it’s easy to identify later."],[36.516,39.47,"Submit, and three things happen on their own."],[39.47,43.256,"A Zoom meeting is created and its link is stored on the call."],[43.256,48.569,"An email goes to the patient, the volunteer, and the clinician, with the time and joining link."],[48.569,56.646,"And the record’s status changes to Video call Scheduled, unless a clinician has already set a more specific status, which is never overwritten."],[57.204,60.94,"This demo system isn’t connected to Zoom, so there’s no link here."],[60.94,64.75,"The booking itself is always saved, so nothing is lost."],[64.75,73.271,"If a link or email ever goes missing on your live system, report it to technical support: it usually means a Zoom or mail setting needs attention."],[73.844,77.724,"Calls for every patient are listed together under Scheduled Calls."],[77.724,82.88,"It isn’t in the sidebar, so use the address slash admin slash scheduled calls."],[83.444,90.918,"And back on the Console, the Upcoming Scheduled Calls panel shows what’s coming up next, with each row linking straight to its record."],[91.483,93.031,"That’s the complete flow."],[93.031,101.625,"Users and roles, a programme and its project, reference data and the questionnaire, then a patient, their clinical record, and a video consultation."],[101.625,103.259,"You’re ready to run HealthApp."],[103.259,104.449,"Thanks for watching."]]};
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const watched = new Set(store.get('ha-tut-watched') || []);
+function paintProgress() {
+  document.querySelectorAll('.module[data-n]').forEach((m) => { m.querySelector('.watched').hidden = !watched.has(+m.dataset.n); });
+  document.getElementById('progress').textContent = watched.size ? watched.size + ' of 8 watched on this device' : '';
+}
+document.querySelectorAll('video').forEach((v) => {
+  const n = +v.dataset.n;
+  // captions are attached in JS so they also work when the page is opened straight from disk
+  const add = () => { const tr = v.addTextTrack('captions', 'English', 'en'); (CUES[n] || []).forEach(([a, b, t]) => tr.addCue(new VTTCue(a, b, t))); tr.mode = 'showing'; };
+  if (v.readyState >= 1) add(); else v.addEventListener('loadedmetadata', add, { once: true });
+  v.addEventListener('play', () => document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause(); }));
+  v.addEventListener('ended', () => { watched.add(n); store.set('ha-tut-watched', [...watched]); paintProgress(); });
+});
+document.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', () => {
+  const v = b.closest('.player').querySelector('video');
+  v.currentTime = +b.dataset.t; v.play();
+}));
+const root = document.documentElement, saved = store.get('ha-tut-theme');
+if (saved) root.dataset.theme = saved;
+document.getElementById('theme').addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('ha-tut-theme', root.dataset.theme);
+});
+paintProgress();
+</script>
+</body>
+</html>

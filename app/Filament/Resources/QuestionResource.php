@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\QuestionResource\Pages;
 use App\Models\Question;
+use App\Models\Symptom;
 use App\Models\QuestionSet; // Import QuestionSet if you want to link questions to a set
 use Filament\Forms;
 use Filament\Forms\Components\TextInput;
@@ -21,6 +22,7 @@ use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Actions\DeleteAction;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Grid;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Gate;
 
 class QuestionResource extends Resource
@@ -135,13 +137,25 @@ class QuestionResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('id')->sortable(),
+                // Virtual column: there is no `symptom_question` database column, so
+                // searching and sorting must be resolved against the underlying
+                // `symptoms.name` / `questions.question_index` values explicitly.
                 TextColumn::make('symptom_question')
                     ->label('Symptom')
                     ->getStateUsing(function ($record) {
-                        return $record->symptom->name . ' : Q index ' . $record->question_index;
+                        return ($record->symptom?->name ?? 'Unassigned')
+                            . ' : Q index ' . $record->question_index;
                     })
-                    ->sortable()
-                    ->searchable(),
+                    ->sortable(query: fn (Builder $query, string $direction): Builder => $query
+                        ->orderBy(
+                            Symptom::select('name')->whereColumn('symptoms.id', 'questions.symptomid'),
+                            $direction,
+                        )
+                        ->orderBy('question_index', $direction))
+                    ->searchable(query: fn (Builder $query, string $search): Builder => $query
+                        ->where(fn (Builder $nested) => $nested
+                            ->whereHas('symptom', fn (Builder $symptom) => $symptom->where('name', 'like', "%{$search}%"))
+                            ->orWhere('question_index', 'like', "%{$search}%"))),
                 
                 TextColumn::make('gender')->toggleable(),
                  

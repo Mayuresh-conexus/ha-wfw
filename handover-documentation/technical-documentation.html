@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthApp Admin — Technical Documentation</title>
+<style>
+  :root{
+    --navy:#093E62; --orange:#F98713; --ink:#0f172a; --body:#334155;
+    --muted:#64748b; --line:#e2e8f0; --bg:#ffffff; --soft:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--body);
+    font:15px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:900px;margin:0 auto;padding:48px 40px 80px}
+
+  /* ---------- cover ---------- */
+  .cover{
+    border-bottom:3px solid var(--navy); padding-bottom:32px; margin-bottom:12px;
+  }
+  .eyebrow{
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--orange); font-weight:700; margin:0 0 10px;
+  }
+  h1{font-size:38px;line-height:1.15;margin:0 0 8px;color:var(--navy);letter-spacing:-.02em}
+  .sub{font-size:18px;color:var(--muted);margin:0 0 24px}
+  .meta{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px 28px;margin-top:26px;
+  }
+  .meta div{font-size:13px}
+  .meta dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .meta dd{margin:0;color:var(--ink);font-weight:600}
+
+  /* ---------- structure ---------- */
+  h2{
+    font-size:23px;color:var(--navy);margin:44px 0 4px;letter-spacing:-.01em;
+    padding-top:18px;border-top:1px solid var(--line);
+  }
+  h2 .num{color:var(--orange);font-weight:800;margin-right:10px}
+  h3{font-size:16.5px;color:var(--ink);margin:26px 0 6px;font-weight:700}
+  h4{font-size:14px;color:var(--ink);margin:18px 0 4px;font-weight:700}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0;padding-left:22px}
+  li{margin:4px 0}
+  a{color:var(--navy)}
+  code{
+    font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:12.6px;
+    background:#eef2f7;color:#0b3a5c;padding:1.5px 5px;border-radius:4px;
+    word-break:break-word;
+  }
+  pre{
+    background:#0d2a40;color:#e2e8f0;padding:14px 16px;border-radius:8px;
+    overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.4px;
+    line-height:1.6;margin:12px 0;
+  }
+  pre code{background:none;color:inherit;padding:0}
+
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.2px}
+  th{
+    background:var(--navy);color:#fff;text-align:left;padding:9px 11px;
+    font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;
+  }
+  td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:var(--soft)}
+  table code{font-size:11.8px}
+
+  .note,.warn,.tip{
+    border-left:4px solid;padding:12px 16px;margin:16px 0;border-radius:0 6px 6px 0;font-size:14px;
+  }
+  .note{border-color:var(--navy);background:#eff6fb}
+  .warn{border-color:#d97706;background:#fffbeb}
+  .tip{border-color:#059669;background:#ecfdf5}
+  .note strong,.warn strong,.tip strong{display:block;margin-bottom:3px;color:var(--ink)}
+
+  .toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:30px 0}
+  .toc h2{border:none;margin:0 0 10px;padding:0;font-size:17px}
+  .toc ol{columns:2;column-gap:34px;padding-left:20px;margin:0;font-size:13.6px}
+  .toc li{margin:3px 0;break-inside:avoid}
+  .toc a{text-decoration:none;color:var(--body)}
+  .toc a:hover{color:var(--orange)}
+
+  .pill{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;padding:2px 8px;border-radius:20px;
+  }
+  .pill-ok{background:#d1fae5;color:#065f46}
+  .pill-warn{background:#fef3c7;color:#92400e}
+  .pill-bad{background:#fee2e2;color:#991b1b}
+
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);text-align:center}
+
+  @media print{
+    body{font-size:11pt}
+    .page{max-width:none;padding:0}
+    h2{page-break-after:avoid;page-break-before:auto}
+    h3,h4{page-break-after:avoid}
+    table,pre,.note,.warn,.tip{page-break-inside:avoid}
+    tr{page-break-inside:avoid}
+    .toc{page-break-after:always}
+    a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <p class="eyebrow">Client Handover Document &mdash; 1 of 3</p>
+  <h1>HealthApp Admin</h1>
+  <p class="sub">Technical Documentation &amp; Operations Handbook</p>
+  <dl class="meta">
+    <div><dt>Application</dt><dd>HealthApp Admin (ha-wfw)</dd></div>
+    <div><dt>Stack</dt><dd>Laravel 10 &middot; Filament 3.3 &middot; MySQL</dd></div>
+    <div><dt>Document date</dt><dd>29 July 2026</dd></div>
+    <div><dt>Documented revision</dt><dd>staging @ 285ac23</dd></div>
+    <div><dt>Repository</dt><dd>github.com/Mayuresh-conexus/ha-wfw</dd></div>
+    <div><dt>Audience</dt><dd>Incoming technical team</dd></div>
+  </dl>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">System Overview</a></li>
+    <li><a href="#s2">Technology Stack</a></li>
+    <li><a href="#s3">Architecture</a></li>
+    <li><a href="#s4">Repository &amp; Branches</a></li>
+    <li><a href="#s5">Local Setup</a></li>
+    <li><a href="#s6">Environment Variables</a></li>
+    <li><a href="#s7">Database Schema</a></li>
+    <li><a href="#s8">Domain Model</a></li>
+    <li><a href="#s9">Admin Panel Structure</a></li>
+    <li><a href="#s10">Authentication &amp; Authorisation</a></li>
+    <li><a href="#s11">REST API</a></li>
+    <li><a href="#s12">Integrations</a></li>
+    <li><a href="#s13">Build &amp; Deployment</a></li>
+    <li><a href="#s14">Backup &amp; Recovery</a></li>
+    <li><a href="#s15">Operations Runbook</a></li>
+    <li><a href="#s16">Known Issues &amp; Technical Debt</a></li>
+    <li><a href="#s17">Handover Checklist</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================= -->
+<h2 id="s1"><span class="num">1</span>System Overview</h2>
+
+<p><strong>HealthApp Admin</strong> is a healthcare operations platform for running
+community and outreach clinical programmes. It consists of two parts that share
+one database:</p>
+
+<ul>
+  <li><strong>The admin panel</strong> — a web back-office at <code>/admin</code> used by
+  administrators, doctors and general practitioners to manage patients, clinical
+  records, programmes, projects and the symptom questionnaire library.</li>
+  <li><strong>The REST API</strong> — a token-authenticated API at <code>/api/v1</code>
+  consumed by a <strong>volunteer mobile application</strong>. Volunteers work in the field,
+  capture patient encounters (including offline, with later synchronisation) and
+  submit them for clinical review.</li>
+</ul>
+
+<h3>The core workflow</h3>
+<ol>
+  <li>An administrator defines the reference data: <em>Programmes</em>, <em>Projects</em>
+  (a programme running in a specific city), <em>Body sections</em>, <em>Symptoms</em>,
+  the branching <em>Question</em> library and the <em>Medicine</em> catalogue.</li>
+  <li>A field <em>Volunteer</em> registers a <em>Patient</em> against a programme and works
+  through the symptom-driven questionnaire on the mobile app.</li>
+  <li>The encounter is saved as a <em>Record</em>, carrying the answered questionnaire,
+  symptoms, suggested medicines and file attachments.</li>
+  <li>A <em>Doctor</em> or <em>GP</em> reviews the record in the admin panel, sets a
+  <em>patient status</em>, adds diagnoses, prescriptions and comments.</li>
+  <li>Where a consultation is needed, a <em>Scheduled Call</em> is created. The system
+  provisions a Zoom meeting and emails the patient, volunteer and clinician.</li>
+</ol>
+
+<div class="note">
+  <strong>Two status fields on a record — they are different</strong>
+  <code>records.status</code> is the <em>workflow</em> state (<code>draft</code>,
+  <code>submitted</code>, <code>reviewed</code>). <code>records.patient_status</code> is the
+  <em>clinical</em> outcome (Normal, Critical, Medicine Prescribed, and so on).
+  They are deliberately separate; do not conflate them.
+</div>
+
+<!-- ============================================================= -->
+<h2 id="s2"><span class="num">2</span>Technology Stack</h2>
+
+<table>
+<thead><tr><th style="width:26%">Layer</th><th style="width:32%">Technology</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Language</td><td>PHP <code>^8.1</code></td><td>Verified working on PHP 8.3</td></tr>
+<tr><td>Framework</td><td>Laravel <code>^10.10</code></td><td></td></tr>
+<tr><td>Admin UI</td><td>Filament <code>3.3</code></td><td>Livewire + Alpine.js + Tailwind</td></tr>
+<tr><td>Database</td><td>MySQL</td><td>Default connection <code>mysql</code>, port 3306</td></tr>
+<tr><td>API auth</td><td>Laravel Sanctum <code>^3.3</code></td><td>Stateless bearer tokens</td></tr>
+<tr><td>Roles &amp; permissions</td><td>bezhansalleh/filament-shield <code>^3.9</code></td><td>Wraps spatie/laravel-permission</td></tr>
+<tr><td>Two-factor auth</td><td>stephenjude/filament-two-factor-authentication <code>^1.0</code></td><td>TOTP</td></tr>
+<tr><td>Audit trail</td><td>spatie/laravel-activitylog <code>^4.12</code></td><td>Enabled on Patient and Record</td></tr>
+<tr><td>API docs</td><td>darkaonline/l5-swagger <code>^8.6</code></td><td>See <a href="#s11">section 11</a> — spec not yet generated</td></tr>
+<tr><td>Front-end build</td><td>Vite 5 + Tailwind 3.4</td><td>Node 18+ required (20+ recommended)</td></tr>
+<tr><td>Video calls</td><td>Zoom Server-to-Server OAuth</td><td>Custom <code>ZoomService</code></td></tr>
+<tr><td>Dev tooling</td><td>Pint, PHPUnit 10, Collision, Ignition, Sail</td><td>No CI pipeline configured</td></tr>
+</tbody>
+</table>
+
+<!-- ============================================================= -->
+<h2 id="s3"><span class="num">3</span>Architecture</h2>
+
+<pre><code>                    ┌──────────────────────────┐
+   Volunteers ─────▶│  Mobile app (Android)    │
+                    └────────────┬─────────────┘
+                                 │  Bearer token (Sanctum)
+                                 ▼
+                    ┌──────────────────────────┐
+                    │  REST API   /api/v1      │  routes/api.php
+                    │  16 Api controllers      │  throttle 60/min
+                    └────────────┬─────────────┘
+                                 │
+   Admins /        ┌─────────────┴─────────────┐
+   Doctors / ─────▶│  Filament panel  /admin   │  session auth
+   GPs             │  13 resources, 10 widgets │  Shield policies
+                    └────────────┬─────────────┘
+                                 ▼
+                    ┌──────────────────────────┐
+                    │  Eloquent models         │
+                    │  Services: Zoom,         │
+                    │  ScheduledCall           │
+                    └────────────┬─────────────┘
+                                 ▼
+      ┌──────────────┬───────────┴────────┬──────────────────┐
+      ▼              ▼                    ▼                  ▼
+  MySQL DB     storage/app/public     SMTP mail        Zoom REST API
+               (uploads)              (notifications)  (meetings)</code></pre>
+
+<h3>Directory map</h3>
+<table>
+<thead><tr><th style="width:38%">Path</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>app/Models/</code></td><td>21 Eloquent models</td></tr>
+<tr><td><code>app/Filament/Resources/</code></td><td>13 admin CRUD resources + relation managers</td></tr>
+<tr><td><code>app/Filament/Widgets/</code></td><td>10 dashboard widgets</td></tr>
+<tr><td><code>app/Filament/Pages/</code></td><td>Custom <code>Dashboard</code>, <code>Auth\CustomLogin</code></td></tr>
+<tr><td><code>app/Filament/Exports/</code></td><td>Patient and Record CSV exporters</td></tr>
+<tr><td><code>app/Http/Controllers/Api/</code></td><td>16 API controllers (no web controllers)</td></tr>
+<tr><td><code>app/Services/</code></td><td><code>ScheduledCallService</code>, <code>ZoomService</code></td></tr>
+<tr><td><code>app/Policies/</code></td><td>14 Shield-generated authorisation policies</td></tr>
+<tr><td><code>app/Mail/</code></td><td><code>CallScheduled</code>, <code>SmtpTestMail</code></td></tr>
+<tr><td><code>app/Http/Middleware/SecurityHeaders.php</code></td><td>Global security response headers</td></tr>
+<tr><td><code>database/migrations/</code></td><td>33 migrations</td></tr>
+<tr><td><code>database/seeders/</code></td><td>Roles/permissions/users + geography data</td></tr>
+<tr><td><code>resources/css/filament/admin/theme.css</code></td><td>Custom Filament theme (brand styling)</td></tr>
+<tr><td><code>resources/views/filament/</code></td><td>Custom dashboard, widget and form views</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+  <strong>No queue, no scheduler, no observers</strong>
+  There are no <code>app/Jobs</code>, <code>app/Observers</code>, <code>app/Notifications</code> or
+  custom Artisan commands, and <code>app/Console/Kernel.php</code> has an empty schedule.
+  <code>QUEUE_CONNECTION</code> is <code>sync</code>, so mail is sent inline during the request.
+  Nothing needs <code>queue:work</code> or <code>schedule:run</code> today.
+</div>
+
+<!-- ============================================================= -->
+<h2 id="s4"><span class="num">4</span>Repository &amp; Branches</h2>
+
+<p>Full details, including the access-transfer checklist, are in the companion file
+<code>repository-info.txt</code>. Summary:</p>
+
+<table>
+<thead><tr><th>Branch</th><th>Role</th><th>Head</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td><code>main</code></td><td>Production / repository default</td><td><code>1b73869</code></td><td>07 Nov 2025</td></tr>
+<tr><td><code>staging</code></td><td>Latest &mdash; the current deployable code</td><td><code>285ac23</code></td><td>09 Jul 2026</td></tr>
+<tr><td><code>dev-digu</code></td><td>Developer branch (stale)</td><td><code>a56adfa</code></td><td>02 Jan 2026</td></tr>
+<tr><td><code>dev</code></td><td>Legacy dev branch (stale)</td><td><code>7de72e8</code></td><td>29 Sep 2025</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+  <strong>staging is 143 commits ahead of main</strong>
+  Nearly all work from November 2025 onwards — the records rework, Zoom calls,
+  two-factor authentication, the operations dashboard, activity logging, soft deletes
+  and database indexes — exists only on <code>staging</code>. <code>main</code> also has
+  1 commit not present on <code>staging</code>. Merge <code>staging</code> into
+  <code>main</code> (or formally adopt <code>staging</code> as production) as part of handover.
+</div>
+
+<!-- ============================================================= -->
+<h2 id="s5"><span class="num">5</span>Local Setup</h2>
+
+<h3>Prerequisites</h3>
+<ul>
+  <li>PHP 8.1 or newer with extensions: <code>pdo_mysql</code>, <code>mbstring</code>,
+      <code>openssl</code>, <code>fileinfo</code>, <code>gd</code>, <code>zip</code>, <code>curl</code></li>
+  <li>Composer 2.x</li>
+  <li>MySQL 5.7+ / MariaDB 10.4+</li>
+  <li>Node.js 18+ (20+ recommended) with npm — only needed to rebuild front-end assets</li>
+</ul>
+
+<h3>Installation</h3>
+<pre><code>git clone https://github.com/Mayuresh-conexus/ha-wfw.git
+cd ha-wfw
+git checkout staging
+
+composer install
+
+# NOTE: the template is named env.example, without a leading dot
+cp env.example .env
+php artisan key:generate
+
+# edit .env and set DB_DATABASE / DB_USERNAME / DB_PASSWORD / APP_URL
+
+php artisan migrate
+php artisan db:seed          # see the warning below before running
+php artisan storage:link     # required for uploaded files to be served
+
+npm install
+npm run build                # or: npm run dev  (hot reload while developing)
+
+php artisan serve            # http://127.0.0.1:8000</code></pre>
+
+<div class="warn">
+  <strong>Never run the seeder against production</strong>
+  <code>HealthAdminSetupSeeder</code> <em>truncates</em> the <code>roles</code> and
+  <code>permissions</code> tables, then recreates the roles and default accounts
+  (<code>admin@example.com</code>, <code>doctor@example.com</code>, <code>gp@example.com</code>)
+  each with the password <code>password</code>. It is for local and fresh installs only.
+  If it has ever been run on a live environment, change those passwords immediately.
+</div>
+
+<h3>Default local accounts (after seeding)</h3>
+<table>
+<thead><tr><th>Email</th><th>Role</th><th>Password</th></tr></thead>
+<tbody>
+<tr><td><code>admin@example.com</code></td><td>admin</td><td><code>password</code></td></tr>
+<tr><td><code>doctor@example.com</code></td><td>doctor</td><td><code>password</code></td></tr>
+<tr><td><code>gp@example.com</code></td><td>gp</td><td><code>password</code></td></tr>
+</tbody>
+</table>
+
+<h3>Creating a super administrator</h3>
+<pre><code>php artisan shield:super-admin          # promotes a user to super_admin
+php artisan shield:generate --all       # regenerate policies + permissions
+                                        # after adding a new resource</code></pre>
+
+<!-- ============================================================= -->
+<h2 id="s6"><span class="num">6</span>Environment Variables</h2>
+
+<p>The template is <code>env.example</code> in the project root. Values below are
+<em>names only</em> — real credentials are transferred separately and securely.</p>
+
+<table>
+<thead><tr><th style="width:30%">Variable</th><th style="width:16%">Required</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>APP_NAME</code>, <code>APP_ENV</code>, <code>APP_DEBUG</code></td><td>Yes</td><td>Set <code>APP_ENV=production</code> and <code>APP_DEBUG=false</code> when live</td></tr>
+<tr><td><code>APP_KEY</code></td><td>Yes</td><td>Encryption key. <strong>Never regenerate on a live system</strong> — it invalidates encrypted data and sessions</td></tr>
+<tr><td><code>APP_URL</code></td><td>Yes</td><td>Public base URL; used to build links in emails</td></tr>
+<tr><td><code>DB_CONNECTION</code>, <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code></td><td>Yes</td><td>MySQL connection</td></tr>
+<tr><td><code>MAIL_MAILER</code>, <code>MAIL_HOST</code>, <code>MAIL_PORT</code>, <code>MAIL_USERNAME</code>, <code>MAIL_PASSWORD</code>, <code>MAIL_ENCRYPTION</code>, <code>MAIL_FROM_ADDRESS</code>, <code>MAIL_FROM_NAME</code></td><td>Yes</td><td>SMTP for scheduled-call notifications and password resets</td></tr>
+<tr><td><code>ZOOM_ACCOUNT_ID</code>, <code>ZOOM_CLIENT_ID</code>, <code>ZOOM_CLIENT_SECRET</code>, <code>ZOOM_USER_ID</code></td><td>For video calls</td><td>Zoom Server-to-Server OAuth app. If unset, calls are still scheduled but no Zoom meeting is created</td></tr>
+<tr><td><code>CORS_ALLOWED_ORIGINS</code></td><td>For the mobile app</td><td>Comma-separated allowed origins for <code>/api/*</code></td></tr>
+<tr><td><code>SANCTUM_TOKEN_EXPIRATION</code></td><td>No</td><td>API token lifetime in minutes (default 43200 = 30 days)</td></tr>
+<tr><td><code>L5_SWAGGER_CONST_HOST</code></td><td>Recommended</td><td><strong>Missing from env.example.</strong> Must be set to the API base URL or Swagger shows a placeholder host</td></tr>
+<tr><td><code>CACHE_DRIVER</code>, <code>SESSION_DRIVER</code>, <code>QUEUE_CONNECTION</code>, <code>FILESYSTEM_DISK</code></td><td>Yes</td><td>Defaults: <code>file</code>, <code>file</code>, <code>sync</code>, <code>local</code></td></tr>
+<tr><td><code>AWS_*</code></td><td>Optional</td><td>Only if uploads move to S3</td></tr>
+<tr><td><code>REDIS_*</code>, <code>PUSHER_*</code>, <code>MEMCACHED_HOST</code></td><td>No</td><td>Present in the template but unused in practice</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+  <strong>Timezone</strong>
+  <code>config/app.php</code> hardcodes <code>UTC</code> and locale <code>en</code>. If the client
+  operates in a single region and wants local timestamps, this is the place to change it —
+  but be aware existing data is stored in UTC.
+</div>
+
+<!-- ============================================================= -->
+<h2 id="s7"><span class="num">7</span>Database Schema</h2>
+
+<p>33 migrations. Tables group into four areas.</p>
+
+<h3>Reference / lookup data</h3>
+<table>
+<thead><tr><th style="width:24%">Table</th><th>Key columns</th></tr></thead>
+<tbody>
+<tr><td><code>programs</code></td><td><code>name</code>, <code>description</code>, <code>is_active</code></td></tr>
+<tr><td><code>specialities</code></td><td><code>name</code>, <code>is_active</code> — standalone list, not referenced by any other table</td></tr>
+<tr><td><code>health_reasons</code></td><td><code>name</code>, <code>is_active</code></td></tr>
+<tr><td><code>body_sections</code></td><td><code>name</code>, <code>is_active</code>, <code>tag</code>, <code>iscritical</code></td></tr>
+<tr><td><code>symptoms</code></td><td><code>name</code>, FK <code>body_section_id</code> (cascade), <code>is_active</code>, <code>tag</code>, <code>iscritical</code></td></tr>
+<tr><td><code>questions</code></td><td>FK <code>symptomid</code>, <code>question_text</code>, <code>gender</code>, <code>answers</code> (JSON), <code>question_index</code>, <code>is_active</code></td></tr>
+<tr><td><code>answers</code></td><td><code>answer_text</code>, FK <code>question_id</code>, self-FK <code>next_question_id</code> — largely superseded by <code>questions.answers</code></td></tr>
+<tr><td><code>medicines</code></td><td><code>symptom_ids</code> (JSON), <code>name</code>, <code>type</code>, <code>dosage</code>, <code>is_active</code></td></tr>
+<tr><td><code>countries</code>, <code>states</code>, <code>cities</code></td><td>Geography hierarchy via <code>countryid</code> / <code>stateid</code></td></tr>
+</tbody>
+</table>
+
+<h3>Clinical core</h3>
+<table>
+<thead><tr><th style="width:24%">Table</th><th>Key columns</th></tr></thead>
+<tbody>
+<tr><td><code>patients</code></td><td>~30 columns: demographics, vitals (<code>bp</code>, <code>heartrate</code>, <code>temperature</code>, <code>oxygensaturation</code>), lifestyle flags, <code>filenumber</code> (unique), four <code>*upload</code> columns, FK <code>programid</code>. Soft deletes.</td></tr>
+<tr><td><code>records</code></td><td>FK <code>patientid</code> (cascade); JSON <code>doctorid</code>, <code>gpid</code>, <code>medicineid</code>, <code>symptom_ids</code>, <code>attachments</code>, <code>question_summary</code>; FKs <code>volunteerid</code>, <code>projectid</code>, <code>programid</code>; <code>status</code> enum(draft, submitted, reviewed); <code>patient_status</code>; <code>submitted_at</code>. Soft deletes.</td></tr>
+<tr><td><code>record_diagnoses</code></td><td>FK <code>recordid</code>, <code>diagnosis</code>, <code>notes</code></td></tr>
+<tr><td><code>record_prescriptions</code></td><td>FK <code>recordid</code> (cascade), <code>medicine_name</code>, <code>dosage</code>, <code>frequency</code>, <code>instructions</code></td></tr>
+<tr><td><code>record_comments</code></td><td>FK <code>userid</code>, FK <code>recordid</code>, <code>description</code></td></tr>
+<tr><td><code>scheduled_calls</code></td><td>FKs <code>patientid</code>, <code>recordid</code> (cascade), <code>volunteer_id</code>, <code>assigned_gp_doctor_id</code>; schedule date and times; <code>room_name</code>; <code>zoom_meeting_id</code>, <code>zoom_join_url</code>, <code>zoom_start_url</code>; <code>status</code></td></tr>
+<tr><td><code>projects</code></td><td><code>name</code>, FKs <code>cityid</code>/<code>stateid</code>/<code>countryid</code>, <code>gpid</code> (JSON), FK <code>volunteerid</code>, FK <code>programid</code>, <code>startdate</code>, <code>enddate</code>, <code>budget</code></td></tr>
+</tbody>
+</table>
+
+<h3>Users, access and audit</h3>
+<table>
+<thead><tr><th style="width:24%">Table</th><th>Key columns</th></tr></thead>
+<tbody>
+<tr><td><code>users</code></td><td><code>name</code>, <code>email</code> (unique), <code>password</code>, <code>mobile</code>, <code>address</code>, <code>nlnumber</code>, <code>proofid</code>, <code>gender</code>, <code>isactive</code>, <code>doctorid</code> (JSON), two-factor columns. Soft deletes.</td></tr>
+<tr><td><code>user_schedules</code></td><td>FK <code>userid</code>, <code>weekname</code>, <code>ismorning</code>/<code>isafternoon</code>/<code>isevening</code></td></tr>
+<tr><td>Spatie permission tables</td><td><code>roles</code>, <code>permissions</code>, <code>model_has_roles</code>, <code>model_has_permissions</code>, <code>role_has_permissions</code></td></tr>
+<tr><td><code>activity_log</code></td><td>Spatie audit trail with <code>event</code> and <code>batch_uuid</code></td></tr>
+<tr><td><code>personal_access_tokens</code></td><td>Sanctum API tokens</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+  <strong>Non-standard foreign key naming</strong>
+  Most foreign keys are written without an underscore — <code>patientid</code>,
+  <code>programid</code>, <code>stateid</code>, <code>recordid</code> — rather than Laravel's
+  <code>patient_id</code> convention. Every relationship therefore declares its key
+  explicitly. Keep to this existing convention when extending the schema; mixing
+  the two is the source of several latent bugs (see <a href="#s16">section 16</a>).
+</div>
+
+<h3>Performance indexes</h3>
+<p>Migration <code>2026_03_09_080856_add_performance_indexes_to_tables</code> adds indexes on
+<code>patients(programid, created_at)</code>, <code>records(patientid, projectid, programid, volunteerid, created_at)</code>,
+<code>projects(programid, volunteerid, is_active)</code> and <code>scheduled_calls(recordid, schedule_date)</code>.</p>
+
+<!-- ============================================================= -->
+<h2 id="s8"><span class="num">8</span>Domain Model</h2>
+
+<pre><code>Program ─┬─&lt; Patient ──&lt; Record ─┬─&lt; RecordDiagnosis
+         │                       ├─&lt; RecordPrescription
+         ├─&lt; Project             ├─&lt; RecordComment
+         └─&lt; Record              └─&lt; ScheduledCall ──▶ Zoom meeting
+
+BodySection ──&lt; Symptom ──&lt; Question ──(answers JSON: next_question_id)──┐
+                    ▲                                                    │
+                    └────────────── branching questionnaire loop ◀───────┘
+
+Medicine ──(symptom_ids JSON)──▶ Symptom
+Country ──&lt; State ──&lt; City ──▶ Project
+User (roles: super_admin | admin | doctor | gp | volunteer)</code></pre>
+
+<table>
+<thead><tr><th style="width:22%">Model</th><th>Purpose &amp; key relationships</th></tr></thead>
+<tbody>
+<tr><td><code>Program</code></td><td>Top-level initiative. <code>hasMany</code> Patient, Record, Project.</td></tr>
+<tr><td><code>Project</code></td><td>A programme instance in a location. <code>belongsTo</code> User (volunteer), City, State, Country, Program. <code>gpid</code> is a JSON array of user IDs exposed through a <code>gps</code> accessor, not a real relation.</td></tr>
+<tr><td><code>Patient</code></td><td>Patient master record. <code>hasMany</code> Record, <code>belongsTo</code> Program. Soft deletes + activity log. Four upload columns cast to arrays.</td></tr>
+<tr><td><code>Record</code></td><td>Clinical encounter — the centre of the domain. <code>belongsTo</code> Patient, User, Project, Program; <code>hasMany</code> diagnoses, comments, prescriptions, scheduled calls. Holds <code>PATIENT_STATUSES</code> shared by the admin form and the API.</td></tr>
+<tr><td><code>Symptom</code></td><td><code>belongsTo</code> BodySection, <code>hasMany</code> Question.</td></tr>
+<tr><td><code>Question</code></td><td><code>belongsTo</code> Symptom. The <code>answers</code> JSON holds each option's text and its <code>next_question_id</code>, forming the branching triage flow.</td></tr>
+<tr><td><code>Medicine</code></td><td>Catalogue entry linked to symptoms through the JSON <code>symptom_ids</code> array.</td></tr>
+<tr><td><code>ScheduledCall</code></td><td><code>belongsTo</code> Record, Patient and three User roles. Stores the Zoom meeting identifiers.</td></tr>
+<tr><td><code>User</code></td><td>Sanctum <code>HasApiTokens</code>, Spatie <code>HasRoles</code>, <code>TwoFactorAuthenticatable</code>. <code>doctorid</code> JSON links a GP or volunteer to doctors.</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+  <strong>Patient data is stored unencrypted</strong>
+  Column-level encryption of patient PII was implemented and then reverted, because
+  pre-existing plaintext rows caused <code>DecryptException</code> on read. The model
+  carries a comment describing the correct path: freeze <code>APP_KEY</code>, run a data
+  migration to encrypt existing rows, <em>then</em> re-enable the casts. If the client
+  has regulatory obligations (GDPR, HIPAA or local equivalents), treat this as a
+  priority item.
+</div>
+
+<h3>Patient status values</h3>
+<p>Defined once in <code>Record::PATIENT_STATUSES</code> and reused by both the admin form
+and the API:</p>
+<p><code>Normal</code> &middot; <code>Critical</code> &middot; <code>Medicine Prescribed</code> &middot;
+<code>Required Specialist Doctor</code> &middot; <code>No Treatment Required</code> &middot;
+<code>Required Additional Reports</code> &middot; <code>Video call Scheduled</code> &middot;
+<code>Treatment Complete</code></p>
+
+<!-- ============================================================= -->
+<h2 id="s9"><span class="num">9</span>Admin Panel Structure</h2>
+
+<p>One Filament panel, id <code>admin</code>, mounted at <code>/admin</code>, configured in
+<code>app/Providers/Filament/AdminPanelProvider.php</code>: brand "HealthApp Admin",
+Inter font, primary <code>#093E62</code>, secondary <code>#F98713</code>, custom Vite theme.
+Resources, pages and widgets are auto-discovered.</p>
+
+<h3>Resources</h3>
+<table>
+<thead><tr><th style="width:22%">Resource</th><th style="width:14%">Editing style</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Speciality</td><td>Modal</td><td>Name + status</td></tr>
+<tr><td>Program</td><td>Modal</td><td>Name, description, status</td></tr>
+<tr><td>Project</td><td>Modal</td><td>Multi-select GPs (JSON), volunteer, dates, budget, location, programme</td></tr>
+<tr><td>HealthReason</td><td>Modal</td><td>Simple lookup</td></tr>
+<tr><td>BodySection</td><td>Modal</td><td>Name, tag, active/critical toggles</td></tr>
+<tr><td>Symptom</td><td>Modal</td><td>Body section, tag, active/critical</td></tr>
+<tr><td>Medicine</td><td>Modal</td><td>Multi-select symptoms, type, dosage</td></tr>
+<tr><td>Patient</td><td>Full page</td><td>Largest form: demographics, vitals, five file uploads. CSV export via <code>PatientExporter</code>.</td></tr>
+<tr><td>Record</td><td>Full page</td><td>Richest resource. Live patient select hydrates a collapsible <em>Patient Summary</em> panel; role-filtered doctor/GP/volunteer selects; relation managers for Calls, Prescriptions and Comments; CSV export.</td></tr>
+<tr><td>Question</td><td>Full page</td><td>Rich-text question plus an answers repeater where each answer chooses the next question — this is the triage flow builder.</td></tr>
+<tr><td>ScheduledCall</td><td>Full page</td><td>Patient, volunteer, GP, date, time window, room name, status</td></tr>
+<tr><td>User</td><td>Full page</td><td>In the "Filament Shield" navigation group. Profile fields, roles multi-select, linked doctors.</td></tr>
+<tr><td>Answer</td><td>&mdash;</td><td>Hidden stub, superseded by the Question repeater</td></tr>
+</tbody>
+</table>
+
+<p>Every resource shows a live count badge in the sidebar and gates its own visibility
+with <code>Gate::allows('view_any_&lt;model&gt;')</code>.</p>
+
+<h3>Dashboard</h3>
+<p><code>app/Filament/Pages/Dashboard.php</code> (navigation label "Console", title
+"Operations Console") replaces the default widget grid with three explicit zones
+defined in <code>resources/views/filament/pages/dashboard.blade.php</code>:</p>
+<ul>
+  <li><strong>Overview</strong> — <code>OverviewStats</code>: eight KPI tiles with
+      month-over-month deltas and sparklines, polling every 60 s, aggregates cached 60 s.</li>
+  <li><strong>Trends</strong> — <code>PatientTrendWidget</code> (area chart) and
+      <code>RecordsTrendWidget</code> (bar chart), 12-month rolling, polling 120 s.</li>
+  <li><strong>Clinical Operations</strong> — <code>RecordsByTypeChart</code> (doughnut),
+      <code>VolunteerWorkloadWidget</code>, then <code>RecentRecordsTable</code> and
+      <code>UpcomingCallsTable</code>.</li>
+</ul>
+<p><code>SystemHealthWidget</code> reports live database latency, runtime facts, storage
+utilisation and catalogue counts. <code>AdminStatsWidget</code> and
+<code>PatientsPerProgram</code> are auto-discovered but not placed on the dashboard —
+they are effectively orphaned.</p>
+
+<!-- ============================================================= -->
+<h2 id="s10"><span class="num">10</span>Authentication &amp; Authorisation</h2>
+
+<h3>Admin login</h3>
+<ul>
+  <li><code>app/Filament/Pages/Auth/CustomLogin.php</code> extends Filament's login and
+      applies <code>rateLimit(5, 600)</code> — <strong>5 attempts per 10 minutes</strong>.</li>
+  <li>Password policy is set globally in <code>AppServiceProvider</code>: minimum 12
+      characters, mixed case, numbers, symbols, plus <code>uncompromised()</code>
+      (checked against the HaveIBeenPwned breach corpus).</li>
+  <li>Password reset and profile editing are enabled on the panel.</li>
+</ul>
+
+<h3>Roles</h3>
+<table>
+<thead><tr><th style="width:20%">Role</th><th>Intended use</th></tr></thead>
+<tbody>
+<tr><td><code>super_admin</code></td><td>Bypasses all permission checks via Shield's gate interception</td></tr>
+<tr><td><code>admin</code></td><td>Granted every generated permission by the seeder</td></tr>
+<tr><td><code>doctor</code></td><td>Clinical reviewer; selectable on records</td></tr>
+<tr><td><code>gp</code></td><td>General practitioner; assignable to projects and calls</td></tr>
+<tr><td><code>volunteer</code></td><td><strong>The only role permitted to log in to the mobile API</strong></td></tr>
+</tbody>
+</table>
+
+<p>Permissions follow Shield's <code>&lt;action&gt;_&lt;model&gt;</code> convention
+(<code>view</code>, <code>view_any</code>, <code>create</code>, <code>update</code>,
+<code>delete</code>, <code>delete_any</code>, <code>restore</code>, <code>replicate</code>,
+<code>reorder</code>, <code>force_delete</code> and so on). 14 policies in
+<code>app/Policies/</code> resolve by Laravel naming convention —
+<code>AuthServiceProvider::$policies</code> is intentionally empty.</p>
+
+<div class="tip">
+  <strong>After adding a new resource</strong>
+  Run <code>php artisan shield:generate --all</code> to create the matching policy and
+  permissions, then grant them to the relevant roles in <em>Roles</em>.
+  Without this the new resource will be invisible to everyone except <code>super_admin</code>.
+</div>
+
+<h3>Two-factor authentication</h3>
+<p>Provided by the <code>stephenjude/filament-two-factor-authentication</code> plugin;
+<code>User</code> uses the <code>TwoFactorAuthenticatable</code> trait and the columns were
+added in the 2026-03-09 migration. No config file has been published, so the package
+defaults apply (TOTP, enrolment optional). To make 2FA mandatory, publish and adjust
+the package configuration.</p>
+
+<h3>API authentication</h3>
+<ul>
+  <li>Sanctum bearer tokens, minted in <code>AuthController@login</code>.</li>
+  <li><strong>Only users with the <code>volunteer</code> role can obtain an API token.</strong></li>
+  <li>Token lifetime <code>SANCTUM_TOKEN_EXPIRATION</code>, default 43200 minutes (30 days).</li>
+  <li>Stateless only — <code>EnsureFrontendRequestsAreStateful</code> is commented out in
+      <code>Http/Kernel.php</code>.</li>
+  <li>Rate limits: API 60 requests/minute per user or IP; login 5/minute keyed on
+      email + IP.</li>
+</ul>
+
+<h3>Transport security</h3>
+<p><code>app/Http/Middleware/SecurityHeaders.php</code> sets <code>X-Frame-Options: SAMEORIGIN</code>,
+<code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy</code>,
+<code>Permissions-Policy</code>, HSTS (<code>max-age=31536000; includeSubDomains</code>) and a
+Content-Security-Policy. The CSP currently allows <code>'unsafe-inline'</code> and
+<code>'unsafe-eval'</code>, which Filament's Alpine.js requires; tightening it would need
+a nonce-based approach.</p>
+<p>CORS (<code>config/cors.php</code>) applies to <code>api/*</code>, takes its origins from
+<code>CORS_ALLOWED_ORIGINS</code> and has <code>supports_credentials: true</code>.</p>
+
+<!-- ============================================================= -->
+<h2 id="s11"><span class="num">11</span>REST API</h2>
+
+<p>All endpoints are prefixed <code>/api/v1</code> (<code>routes/api.php</code>). Sixteen
+controllers live in <code>app/Http/Controllers/Api/</code>. There are no web controllers —
+<code>routes/web.php</code> only redirects <code>/</code> to <code>/admin/login</code>.</p>
+
+<h3>Public endpoints</h3>
+<table>
+<thead><tr><th style="width:12%">Method</th><th style="width:38%">Path</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td><code>/auth/login</code></td><td>Volunteer login, returns a bearer token (throttled 5/min)</td></tr>
+<tr><td>GET</td><td><code>/symptoms-with-questions</code></td><td>Full questionnaire payload for offline caching</td></tr>
+<tr><td>GET</td><td><code>/health</code></td><td>Uptime probe — returns <code>{success, status:'ok', timestamp}</code></td></tr>
+</tbody>
+</table>
+
+<h3>Authenticated endpoints (<code>auth:sanctum</code>)</h3>
+<table>
+<thead><tr><th style="width:22%">Group</th><th>Endpoints</th></tr></thead>
+<tbody>
+<tr><td>Auth</td><td><code>GET /auth/me</code>, <code>POST /auth/logout</code></td></tr>
+<tr><td>Statistics</td><td><code>GET /statistics</code>, <code>GET /statistics/counts</code></td></tr>
+<tr><td>Programs</td><td><code>GET /programs/list</code> plus full <code>apiResource</code> CRUD</td></tr>
+<tr><td>Projects</td><td><code>GET /projects/by-program/{programId}</code>, <code>GET /projects/getAllProjects</code></td></tr>
+<tr><td>Patients</td><td><code>GET /patients/list</code>, <code>/patients/by-program/{id}</code>, <code>/patients/by-id/{id}</code>, <code>POST /patients</code>, <code>POST /patients/{patient}</code> (update via POST to allow multipart uploads)</td></tr>
+<tr><td>Records</td><td><code>POST /records</code>, <code>POST /records/{record}</code>, <code>POST /records/{record}/patient-status</code>, <code>GET /records/statuses</code>, <code>/records/by-patient/{id}</code>, <code>/records/by-project/{id}</code>, <code>/records/doctors</code>, <code>/records/gps</code>, <code>/records/{id}/appointments</code>, <code>/records/doctor-patient-count/{projectId}</code></td></tr>
+<tr><td>Appointments</td><td><code>GET /appointments/upcoming</code>, <code>GET /appointments/completed</code></td></tr>
+<tr><td>Questionnaire flow</td><td><code>GET /flow/symptoms</code>, <code>GET /flow/questions/first/{symptomId}</code>, <code>POST /flow/questions/next</code></td></tr>
+<tr><td>Offline sync</td><td><code>GET /sync/pull</code> (delta since <code>last_sync_at</code>), <code>POST /sync/push</code></td></tr>
+<tr><td>Locations</td><td><code>GET /locations/countries</code>, <code>/states</code>, <code>/cities</code></td></tr>
+<tr><td>Medicines</td><td><code>GET /medicines</code></td></tr>
+<tr><td>Bulk import</td><td><code>POST /questions/bulk</code>, <code>POST /symptoms/bulk</code>, <code>POST /medicines/bulk</code></td></tr>
+<tr><td>Volunteer</td><td><code>GET /volunteer/{volunteerId}</code></td></tr>
+</tbody>
+</table>
+
+<p>The base <code>Controller</code> provides <code>getSelectFields()</code>, which honours a
+<code>?fields=</code> query parameter for sparse column selection.</p>
+
+<div class="warn">
+  <strong>Swagger documentation is incomplete</strong>
+  l5-swagger is installed and configured (UI at <code>/api/documentation</code>, spec at
+  <code>/docs</code>), but the only OpenAPI annotations in the codebase are the global
+  <code>@OA\Info</code>, <code>@OA\Server</code> and <code>@OA\SecurityScheme</code> blocks on the
+  base <code>Controller</code>. <strong>No endpoint is annotated</strong>, and
+  <code>storage/api-docs</code> is empty — the spec has never been generated.
+  Running <code>php artisan l5-swagger:generate</code> today produces a document with the
+  security scheme but zero documented paths. Annotating the API controllers is
+  recommended follow-up work; until then, <code>routes/api.php</code> is the reference.
+  <br><br>
+  Note also that the docs routes have <strong>no middleware</strong>, so
+  <code>/api/documentation</code> is publicly reachable in production unless blocked at
+  the web-server level.
+</div>
+
+<!-- ============================================================= -->
+<h2 id="s12"><span class="num">12</span>Integrations</h2>
+
+<h3>Zoom — video consultations</h3>
+<p><code>app/Services/ZoomService.php</code> implements Server-to-Server OAuth:</p>
+<ul>
+  <li><code>isConfigured()</code> guards every call — if Zoom credentials are absent the
+      feature degrades gracefully rather than failing.</li>
+  <li><code>getAccessToken()</code> — POST to <code>zoom.us/oauth/token</code> with the
+      <code>account_credentials</code> grant and HTTP basic auth.</li>
+  <li><code>createMeeting()</code> — POST to <code>api.zoom.us/v2/users/{user}/meetings</code>.
+      The meeting ID, join URL and start URL are persisted on the
+      <code>scheduled_calls</code> row.</li>
+</ul>
+<p>Setup: create a Server-to-Server OAuth app in the Zoom marketplace, grant the
+meeting-write scope, and populate <code>ZOOM_ACCOUNT_ID</code>, <code>ZOOM_CLIENT_ID</code>,
+<code>ZOOM_CLIENT_SECRET</code> and <code>ZOOM_USER_ID</code> (<code>me</code> by default).</p>
+
+<h3>Scheduled calls — the orchestration layer</h3>
+<p><code>app/Services/ScheduledCallService.php</code> is the single source of truth for the
+scheduling flow, shared by the Calls relation manager and the record page header
+action. It builds the form schema, inherits patient / volunteer / GP from the parent
+record, and in <code>afterCallSaved()</code> performs three <em>independently</em>
+try/caught side effects, so no single failure breaks the save:</p>
+<ol>
+  <li>Create the Zoom meeting.</li>
+  <li>Email the patient, volunteer and assigned clinician
+      (<code>app/Mail/CallScheduled.php</code>, template
+      <code>resources/views/emails/call-scheduled.blade.php</code>).</li>
+  <li>Advance <code>record.patient_status</code> to "Video call Scheduled" — but only when
+      the current status is empty or "Normal", so a clinician's explicit status is
+      never overwritten.</li>
+</ol>
+
+<h3>Mail</h3>
+<p>Default mailer <code>smtp</code>. <code>SmtpTestMail</code> exists as a connectivity smoke
+test. Because <code>QUEUE_CONNECTION=sync</code>, mail is sent inline during the web
+request — a slow or unreachable SMTP host will slow down saving a scheduled call.
+Moving mail to a queued driver is a sensible future improvement.</p>
+
+<!-- ============================================================= -->
+<h2 id="s13"><span class="num">13</span>Build &amp; Deployment</h2>
+
+<h3>Front-end build</h3>
+<p><code>vite.config.js</code> declares three inputs: <code>resources/css/app.css</code>,
+<code>resources/js/app.js</code> and the Filament theme
+<code>resources/css/filament/admin/theme.css</code>.</p>
+<pre><code>npm run dev      # development server with hot reload
+npm run build    # production build into public/build</code></pre>
+<p><code>public/build/</code> is committed to the repository, so a deployment does not
+strictly require Node. However, <strong>any change to the theme CSS requires
+<code>npm run build</code> and the rebuilt <code>public/build/</code> to be committed</strong>,
+or the change will not appear in production.</p>
+
+<h3>Web server</h3>
+<p>Two <code>.htaccess</code> files are present:</p>
+<ul>
+  <li><strong>Root</strong> <code>.htaccess</code> — rewrites all traffic into
+      <code>public/</code>. This is the shared-hosting pattern, where the document root is
+      the project root.</li>
+  <li><strong><code>public/.htaccess</code></strong> — the standard Laravel front controller,
+      including <code>HTTP_AUTHORIZATION</code> passthrough, which Apache needs for
+      Sanctum bearer tokens to reach PHP.</li>
+</ul>
+<div class="tip">
+  <strong>Preferred production configuration</strong>
+  Point the virtual host document root directly at <code>public/</code> and delete the
+  root <code>.htaccess</code>. The rewrite pattern works but leaves <code>.env</code>,
+  <code>storage/</code> and <code>vendor/</code> one misconfiguration away from being
+  web-reachable.
+</div>
+
+<h3>Deployment procedure</h3>
+<pre><code>php artisan down                    # maintenance mode
+
+git pull origin main                # or staging - see section 4
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+
+npm ci &amp;&amp; npm run build            # only if front-end assets changed
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan storage:link            # first deploy only
+
+php artisan up</code></pre>
+
+<div class="warn">
+  <strong>There is no CI/CD, Docker or container configuration</strong>
+  No Dockerfile, no docker-compose, no GitHub Actions workflow, no Procfile.
+  Deployment is entirely manual. <code>phpunit.xml</code> and a <code>tests/</code>
+  directory exist but nothing runs them automatically. Establishing a deployment
+  pipeline is recommended early follow-up work.
+</div>
+
+<h3>File permissions</h3>
+<pre><code>chmod -R 775 storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache</code></pre>
+
+<!-- ============================================================= -->
+<h2 id="s14"><span class="num">14</span>Backup &amp; Recovery</h2>
+
+<p>The repository contains <code>BACKUP_RECOVERY.md</code> with the current manual
+procedure. In summary:</p>
+
+<h3>What must be backed up</h3>
+<ol>
+  <li><strong>The MySQL database</strong> — all clinical and patient data.</li>
+  <li><strong><code>storage/app/public/</code></strong> — every uploaded file: patient
+      health documents, medication files, test results, record attachments. These are
+      <em>not</em> in the database and <em>not</em> in the repository.</li>
+  <li><strong>The <code>.env</code> file</strong> — in particular <code>APP_KEY</code>.</li>
+</ol>
+
+<pre><code># Database
+mysqldump -u USER -p DATABASE &gt; backup-$(date +%F).sql
+
+# Uploaded files
+zip -r storage-$(date +%F).zip storage/app/public</code></pre>
+
+<h3>Restore</h3>
+<pre><code>mysql -u USER -p DATABASE &lt; backup-YYYY-MM-DD.sql
+unzip storage-YYYY-MM-DD.zip -d /path/to/app
+php artisan storage:link
+php artisan config:clear</code></pre>
+
+<div class="warn">
+  <strong>Backups are currently manual</strong>
+  No automated backup is configured, and no scheduled task runs. This is the single
+  largest operational risk at handover. Recommended: install
+  <code>spatie/laravel-backup</code> (referenced in <code>BACKUP_RECOVERY.md</code> but not
+  installed), configure off-site storage, and add a daily cron entry. Also verify
+  restores periodically — an untested backup is not a backup.
+</div>
+
+<!-- ============================================================= -->
+<h2 id="s15"><span class="num">15</span>Operations Runbook</h2>
+
+<h3>Routine commands</h3>
+<table>
+<thead><tr><th style="width:44%">Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>php artisan optimize:clear</code></td><td>First response to "my change isn't showing"</td></tr>
+<tr><td><code>php artisan config:clear</code></td><td>After editing <code>.env</code></td></tr>
+<tr><td><code>php artisan migrate --force</code></td><td>Apply migrations in production</td></tr>
+<tr><td><code>php artisan migrate:status</code></td><td>Check which migrations have run</td></tr>
+<tr><td><code>php artisan storage:link</code></td><td>If uploaded files 404</td></tr>
+<tr><td><code>php artisan shield:generate --all</code></td><td>After adding a Filament resource</td></tr>
+<tr><td><code>php artisan shield:super-admin</code></td><td>Promote a user to super admin</td></tr>
+<tr><td><code>php artisan l5-swagger:generate</code></td><td>Rebuild the API spec</td></tr>
+<tr><td><code>php artisan filament:upgrade</code></td><td>After updating Filament packages</td></tr>
+</tbody>
+</table>
+
+<h3>Troubleshooting</h3>
+<table>
+<thead><tr><th style="width:32%">Symptom</th><th>Likely cause and fix</th></tr></thead>
+<tbody>
+<tr><td>Locked out after failed logins</td><td>Login throttle: 5 attempts per 10 minutes. Wait, or clear the cache with <code>php artisan cache:clear</code>.</td></tr>
+<tr><td>Uploaded files show as broken</td><td><code>storage:link</code> missing, or <code>storage/</code> permissions. Also check <code>APP_URL</code>.</td></tr>
+<tr><td>Theme or CSS change not visible</td><td><code>npm run build</code> was not run, or the rebuilt <code>public/build/</code> was not deployed. Then <code>php artisan view:clear</code>.</td></tr>
+<tr><td>Scheduled call saves but no Zoom link</td><td>Zoom credentials missing or invalid. <code>ZoomService::isConfigured()</code> returns false and the step is skipped silently. Check <code>storage/logs/laravel.log</code>.</td></tr>
+<tr><td>Scheduled call saves but no email</td><td>SMTP settings. Because the queue is <code>sync</code>, failures appear inline in the log.</td></tr>
+<tr><td>A new resource is invisible to admins</td><td>Shield permissions not generated. Run <code>php artisan shield:generate --all</code>, then grant the permissions in <em>Roles</em>.</td></tr>
+<tr><td>Mobile app cannot log in</td><td>Only <code>volunteer</code>-role users can obtain an API token. Confirm the role and that <code>isactive</code> is true.</td></tr>
+<tr><td>500 error after deployment</td><td>Stale caches: <code>php artisan optimize:clear</code>, then re-cache. Check <code>storage/logs/laravel.log</code>.</td></tr>
+</tbody>
+</table>
+
+<h3>Monitoring</h3>
+<p>The <em>Console</em> dashboard includes a System Health panel showing live database
+latency, PHP and Laravel versions, environment, and storage utilisation.
+<code>GET /api/v1/health</code> is a suitable uptime-probe target for an external monitor.
+Application logs are in <code>storage/logs/laravel.log</code>; user actions on Patient and
+Record models are captured in the <code>activity_log</code> table.</p>
+
+<!-- ============================================================= -->
+<h2 id="s16"><span class="num">16</span>Known Issues &amp; Technical Debt</h2>
+
+<p>Disclosed in full so the incoming team inherits no surprises. None of these
+prevent the application from operating today.</p>
+
+<table>
+<thead><tr><th style="width:8%">Pri.</th><th style="width:30%">Issue</th><th>Detail &amp; suggested action</th></tr></thead>
+<tbody>
+<tr>
+  <td><span class="pill pill-bad">High</span></td>
+  <td>No automated backups</td>
+  <td>Backup and restore are entirely manual. Install <code>spatie/laravel-backup</code>, configure off-site storage and a daily cron, and test a restore.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-bad">High</span></td>
+  <td><code>staging</code> not merged to <code>main</code></td>
+  <td>143 commits of production-relevant work sit only on <code>staging</code>. Merge, or formally re-designate the production branch.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-bad">High</span></td>
+  <td>Patient PII stored unencrypted</td>
+  <td>Encryption was implemented then reverted. Re-enable via: freeze <code>APP_KEY</code> → data-migrate existing rows → restore the model casts. Assess against the client's regulatory obligations.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-bad">High</span></td>
+  <td>SQL dump committed to the repository</td>
+  <td><code>happ (3).sql</code> is in source control. Review for real patient data; if present, purge from git history, not just the working tree.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-warn">Med</span></td>
+  <td>Seeder is destructive</td>
+  <td><code>HealthAdminSetupSeeder</code> truncates roles and permissions and creates accounts with the password <code>password</code>. Guard it against non-local environments.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-warn">Med</span></td>
+  <td>API is undocumented</td>
+  <td>l5-swagger is wired up but no endpoint carries <code>@OA</code> annotations and the spec has never been generated. Annotate the controllers, then run <code>l5-swagger:generate</code>.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-warn">Med</span></td>
+  <td>Swagger routes unprotected</td>
+  <td><code>/api/documentation</code> has no middleware. Restrict it at the web-server level or add auth middleware before going live.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-warn">Med</span></td>
+  <td>No CI/CD or automated tests in the loop</td>
+  <td><code>tests/</code> and <code>phpunit.xml</code> exist but nothing runs them. Add a minimal GitHub Actions workflow running <code>composer install</code> + <code>php artisan test</code>.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-warn">Med</span></td>
+  <td>Broken Eloquent relations</td>
+  <td>Three relations reference columns that do not exist:
+      <code>Record::assignedDoctor()</code> → <code>records.assigned_gp_doctor_id</code> (the column is on <code>scheduled_calls</code>);
+      <code>Symptom::medicines()</code> and <code>Medicine::symptom()</code> → <code>medicines.symptom_id</code> (the real link is the JSON <code>symptom_ids</code>);
+      <code>RecordDiagnosis::record()</code> uses <code>record_id</code> while the column is <code>recordid</code>.
+      They fail silently or throw if called. Remove or repair.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-warn">Med</span></td>
+  <td>Models missing <code>$fillable</code></td>
+  <td><code>RecordDiagnosis</code> and <code>UserSchedule</code> declare no <code>$fillable</code>, so mass assignment silently does nothing.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-ok">Low</span></td>
+  <td>Duplicate migration</td>
+  <td><code>2025_12_25_125649_2025_12_25_125356_update_patient_uploads_to_text.php</code> (double-prefixed filename) re-applies the same column change as the migration it duplicates. Harmless but confusing.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-ok">Low</span></td>
+  <td><code>env.example</code> misnamed</td>
+  <td>Missing the leading dot, so Composer's automatic <code>.env</code> bootstrap never fires. Also missing <code>L5_SWAGGER_CONST_HOST</code>. Rename to <code>.env.example</code> and add the variable.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-ok">Low</span></td>
+  <td>Orphaned and stray files</td>
+  <td><code>AdminStatsWidget</code> and <code>PatientsPerProgram</code> are unused after the dashboard rewrite; <code>AnswerResource</code> is a hidden stub; <code>config/filament.php.old</code> is a dead v2 config; <code>resources/views/filament/widgets/Widgets/PatientsPerProgram.php</code> is a PHP class misfiled under views; several debug <code>.txt</code> files sit at the repository root.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-ok">Low</span></td>
+  <td>Mail sent synchronously</td>
+  <td><code>QUEUE_CONNECTION=sync</code> means SMTP latency is felt by the user saving a scheduled call. Move to a queued driver with a worker when volume grows.</td>
+</tr>
+<tr>
+  <td><span class="pill pill-ok">Low</span></td>
+  <td>Permissive Content-Security-Policy</td>
+  <td>The CSP allows <code>'unsafe-inline'</code> and <code>'unsafe-eval'</code> because Filament's Alpine.js needs them. Tightening requires a nonce-based policy.</td>
+</tr>
+</tbody>
+</table>
+
+<!-- ============================================================= -->
+<h2 id="s17"><span class="num">17</span>Handover Checklist</h2>
+
+<h3>Access and credentials</h3>
+<ul>
+  <li>GitHub repository transferred or client added as admin collaborator</li>
+  <li>Production <code>.env</code> handed over through a secure channel (never email)</li>
+  <li>Database credentials transferred and rotated</li>
+  <li>SMTP account credentials transferred and rotated</li>
+  <li>Zoom Server-to-Server OAuth app transferred to a client-owned Zoom account</li>
+  <li>Hosting / server / control-panel access transferred</li>
+  <li>Outgoing developer accounts removed once the client confirms access</li>
+  <li>All default seeded passwords changed on any live environment</li>
+</ul>
+
+<h3>Verification before sign-off</h3>
+<ul>
+  <li>Client can log in to <code>/admin</code> with a super-admin account</li>
+  <li>Client has completed a full backup and a test restore</li>
+  <li>A test scheduled call produces both a Zoom link and the notification emails</li>
+  <li>The mobile app authenticates against the production API</li>
+  <li>Production runs with <code>APP_DEBUG=false</code> and <code>APP_ENV=production</code></li>
+  <li>HTTPS is enforced and the certificate auto-renews</li>
+</ul>
+
+<h3>Recommended first 30 days</h3>
+<ol>
+  <li>Configure automated off-site backups and verify a restore.</li>
+  <li>Merge <code>staging</code> into <code>main</code> and enable branch protection.</li>
+  <li>Restrict or disable the public Swagger route.</li>
+  <li>Add a minimal CI workflow running the test suite.</li>
+  <li>Decide on the patient-PII encryption plan.</li>
+  <li>Clean up the stray repository files and the committed SQL dump.</li>
+</ol>
+
+<footer>
+  HealthApp Admin &mdash; Technical Documentation &middot; 29 July 2026 &middot;
+  Documented revision <code>staging @ 285ac23</code><br>
+  Companion documents: <strong>repository-info.txt</strong> &middot; <strong>user-guide.pdf</strong>
+</footer>
+
+</div>
+</body>
+</html>

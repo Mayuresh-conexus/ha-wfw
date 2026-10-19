@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.108 --> 00:00:03.375
+In this video, we’ll set up the people who use HealthApp.
+
+00:00:03.375 --> 00:00:09.589
+We’ll look at the roles, create accounts for a GP and a field volunteer, and see how permissions are controlled.
+
+00:00:10.143 --> 00:00:13.578
+Users live under Filament Shield, at the bottom of the sidebar.
+
+00:00:13.578 --> 00:00:18.157
+This list shows every account, the roles it holds, and whether it’s active.
+
+00:00:18.708 --> 00:00:20.232
+There are five roles.
+
+00:00:20.232 --> 00:00:22.672
+Super admins have full access.
+
+00:00:22.672 --> 00:00:25.232
+Admins handle day-to-day administration.
+
+00:00:25.232 --> 00:00:29.415
+Doctors and GPs review clinical records and take video calls.
+
+00:00:29.415 --> 00:00:34.114
+And volunteers work in the field, using the mobile app, rather than this panel.
+
+00:00:34.673 --> 00:00:35.981
+Let’s add a GP.
+
+00:00:35.981 --> 00:00:40.548
+Click New user, then enter their name, email address, and mobile number.
+
+00:00:40.548 --> 00:00:45.007
+The email address is what they’ll sign in with, so it’s worth double-checking.
+
+00:00:45.573 --> 00:00:47.590
+Set an initial password.
+
+00:00:47.590 --> 00:00:53.575
+It must be at least twelve characters, with upper and lower case letters, a number, and a symbol.
+
+00:00:53.575 --> 00:00:57.410
+Passwords that appear in public data breaches are rejected too.
+
+00:00:57.991 --> 00:01:00.705
+Now the most important field: Roles.
+
+00:01:00.705 --> 00:01:03.938
+This decides everything the person can see and do.
+
+00:01:03.938 --> 00:01:05.393
+We’ll choose GP.
+
+00:01:05.929 --> 00:01:10.193
+Leave Active Status switched on, so they can sign in, and click Create.
+
+00:01:10.193 --> 00:01:15.302
+As it saves, the system checks the password against known data breaches, so this can take a moment.
+
+00:01:15.870 --> 00:01:17.707
+Next, a field volunteer.
+
+00:01:17.707 --> 00:01:22.863
+The form is the same, but for volunteers we also link the doctor or GP they work with.
+
+00:01:22.863 --> 00:01:31.336
+We’ll enter Ravi Kulkarni’s name, email, mobile number, and a starting password, which he can change from his profile after signing in.
+
+00:01:31.901 --> 00:01:37.764
+Choose the volunteer role, then use Doctors slash GP to link Ravi to Doctor Meera Joshi.
+
+00:01:37.764 --> 00:01:41.129
+She’s the clinician who’ll review the patients he registers.
+
+00:01:41.697 --> 00:01:43.125
+Create the account.
+
+00:01:43.125 --> 00:01:48.894
+In the next video, we’ll assign Ravi to a project, which is what makes it appear in his mobile app.
+
+00:01:49.457 --> 00:01:52.676
+Back on the list, both new accounts appear with their roles.
+
+00:01:53.443 --> 00:01:56.253
+When someone leaves, don’t delete their account.
+
+00:01:56.253 --> 00:01:59.330
+Open it and switch Active Status off instead.
+
+00:01:59.330 --> 00:02:05.075
+That blocks access immediately, while keeping their name against the records and comments they created.
+
+00:02:05.633 --> 00:02:07.266
+Roles are managed here.
+
+00:02:07.266 --> 00:02:10.234
+Each one shows how many permissions it carries.
+
+00:02:10.788 --> 00:02:14.055
+Opening a role shows its permissions, grouped by area.
+
+00:02:14.055 --> 00:02:21.423
+For each area you can allow view, create, update, delete and more, and Select all grants everything in that group.
+
+00:02:21.994 --> 00:02:25.357
+Changes take effect immediately for everyone with that role.
+
+00:02:25.357 --> 00:02:30.513
+To be safe, create a new role, move one person across, and test it first.
+
+00:02:31.060 --> 00:02:32.812
+Finally, your own account.
+
+00:02:32.812 --> 00:02:35.397
+Open the avatar menu and choose Profile.
+
+00:02:35.397 --> 00:02:39.351
+Here you can update your name, your email address, and your password.
+
+00:02:39.351 --> 00:02:43.233
+Leave the password blank if you’re only changing your name or email.
+
+00:02:43.805 --> 00:02:49.717
+Next up, programmes and projects, where Ravi and Doctor Meera get their first assignment.

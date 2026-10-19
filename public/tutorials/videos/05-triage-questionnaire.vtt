@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.108 --> 00:00:02.545
+Questions form a branching questionnaire.
+
+00:00:02.545 --> 00:00:10.707
+The answer a patient gives decides which question comes next, so a volunteer with no clinical training can carry out a structured triage in the field.
+
+00:00:11.275 --> 00:00:14.422
+The Questions list is usually the largest in the system.
+
+00:00:14.422 --> 00:00:18.965
+Each question shows the symptom it belongs to, and the patient group it applies to.
+
+00:00:19.531 --> 00:00:22.113
+Here’s the flow we’ll build for Chronic Cough.
+
+00:00:22.113 --> 00:00:25.346
+First, we ask how long the cough has lasted.
+
+00:00:25.346 --> 00:00:27.702
+Less than three weeks ends the flow.
+
+00:00:27.702 --> 00:00:31.872
+More than three weeks leads to a second question, about coughing up blood.
+
+00:00:32.412 --> 00:00:37.530
+Because each answer points to the next question, build from the end of the flow backwards.
+
+00:00:37.530 --> 00:00:40.462
+You can only link to a question that already exists.
+
+00:00:40.462 --> 00:00:43.131
+So we’ll create the blood question first.
+
+00:00:43.685 --> 00:00:50.017
+Gender slash Category decides which patients see this question: male, female, or child.
+
+00:00:50.017 --> 00:00:54.632
+Then choose the symptom it belongs to, and its position with Question Index.
+
+00:00:55.514 --> 00:00:57.230
+Write the question in the editor.
+
+00:00:57.230 --> 00:01:00.295
+You can use bold, lists, and links if you need them.
+
+00:01:00.861 --> 00:01:03.875
+Under Answers, add each possible answer.
+
+00:01:03.875 --> 00:01:07.782
+For each one, Next Question chooses what to ask next.
+
+00:01:07.782 --> 00:01:11.448
+Both answers here end the flow, so we leave them on None.
+
+00:01:12.024 --> 00:01:14.437
+Leave the status Active, and create it.
+
+00:01:14.437 --> 00:01:17.947
+The question is saved, ready to be linked from an earlier one.
+
+00:01:19.932 --> 00:01:21.817
+Now the opening question.
+
+00:01:21.817 --> 00:01:26.192
+Open New question again, and choose the same category and symptom.
+
+00:01:26.192 --> 00:01:29.785
+This time the question index is one, so it’s asked first.
+
+00:01:29.785 --> 00:01:33.295
+And the question is: how long have you had the cough?
+
+00:01:35.846 --> 00:01:39.401
+The first answer, Less than three weeks, ends the flow.
+
+00:01:39.976 --> 00:01:44.192
+The second, More than three weeks, links to the blood question we just created.
+
+00:01:44.192 --> 00:01:48.700
+The list only offers questions for the same symptom, which keeps it short.
+
+00:01:51.258 --> 00:01:53.744
+Create it, and the branch is complete.
+
+00:01:53.744 --> 00:01:59.357
+On the mobile app, the volunteer is now guided from one question to the next automatically.
+
+00:01:59.927 --> 00:02:07.461
+A tip for bigger flows: sketch them on paper first, create all the questions, and then go back and set the Next Question links.
+
+00:02:07.461 --> 00:02:12.232
+It’s much easier than building them in order, and it avoids loops and dead ends.
+
+00:02:12.796 --> 00:02:17.554
+Next up, managing patients: the people this whole system exists to help.

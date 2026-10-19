@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.112 --> 00:00:05.386
+When a patient needs to speak to a clinician, you can book a video consultation straight from their record.
+
+00:00:05.386 --> 00:00:09.292
+HealthApp creates the Zoom meeting and notifies everyone involved.
+
+00:00:09.857 --> 00:00:12.258
+Open Asha’s record from the Records list.
+
+00:00:12.258 --> 00:00:15.395
+It opens with everything we added in the previous video.
+
+00:00:17.105 --> 00:00:19.759
+Click Schedule Call at the top of the page.
+
+00:00:20.330 --> 00:00:25.436
+The patient and volunteer are filled in from the record, so usually you can leave them as they are.
+
+00:00:25.436 --> 00:00:27.948
+Choose the clinician who will take the call.
+
+00:00:28.514 --> 00:00:34.870
+Pick the date, then the start and end time, and give the call a room name, so it’s easy to identify later.
+
+00:00:36.516 --> 00:00:39.470
+Submit, and three things happen on their own.
+
+00:00:39.470 --> 00:00:43.256
+A Zoom meeting is created and its link is stored on the call.
+
+00:00:43.256 --> 00:00:48.569
+An email goes to the patient, the volunteer, and the clinician, with the time and joining link.
+
+00:00:48.569 --> 00:00:56.646
+And the record’s status changes to Video call Scheduled, unless a clinician has already set a more specific status, which is never overwritten.
+
+00:00:57.204 --> 00:01:00.940
+This demo system isn’t connected to Zoom, so there’s no link here.
+
+00:01:00.940 --> 00:01:04.750
+The booking itself is always saved, so nothing is lost.
+
+00:01:04.750 --> 00:01:13.271
+If a link or email ever goes missing on your live system, report it to technical support: it usually means a Zoom or mail setting needs attention.
+
+00:01:13.844 --> 00:01:17.724
+Calls for every patient are listed together under Scheduled Calls.
+
+00:01:17.724 --> 00:01:22.880
+It isn’t in the sidebar, so use the address slash admin slash scheduled calls.
+
+00:01:23.444 --> 00:01:30.918
+And back on the Console, the Upcoming Scheduled Calls panel shows what’s coming up next, with each row linking straight to its record.
+
+00:01:31.483 --> 00:01:33.031
+That’s the complete flow.
+
+00:01:33.031 --> 00:01:41.625
+Users and roles, a programme and its project, reference data and the questionnaire, then a patient, their clinical record, and a video consultation.
+
+00:01:41.625 --> 00:01:43.259
+You’re ready to run HealthApp.
+
+00:01:43.259 --> 00:01:44.449
+Thanks for watching.

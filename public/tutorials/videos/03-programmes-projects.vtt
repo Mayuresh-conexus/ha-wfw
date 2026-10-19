@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.195 --> 00:00:03.498
+Programmes and projects are the backbone of HealthApp.
+
+00:00:03.498 --> 00:00:08.762
+Patients, clinical records, and the volunteers’ work all attach to them, so they’re set up first.
+
+00:00:09.340 --> 00:00:14.902
+A programme is a top-level healthcare initiative, for example, a year-long community wellness drive.
+
+00:00:14.902 --> 00:00:16.189
+Let’s create one.
+
+00:00:16.752 --> 00:00:22.026
+Give it a name, set the status to Active so it can be used, and add a short description.
+
+00:00:24.580 --> 00:00:25.936
+Then click Create.
+
+00:00:25.936 --> 00:00:32.931
+Tip: Create and create another saves this one and opens a fresh form, which is handy when you’re adding several.
+
+00:00:33.492 --> 00:00:34.824
+Now the project.
+
+00:00:34.824 --> 00:00:40.893
+A project is that programme running in a particular place, over a particular period, with a particular team.
+
+00:00:40.893 --> 00:00:43.466
+One programme can have many projects.
+
+00:00:46.023 --> 00:00:47.369
+Next, the team.
+
+00:00:47.369 --> 00:00:50.480
+Doctors slash GP accepts several people.
+
+00:00:50.480 --> 00:00:54.987
+We’ll add Doctor Meera Joshi, the GP we created in the previous video.
+
+00:00:55.551 --> 00:00:59.756
+Volunteer is the field worker who collects data on the mobile app.
+
+00:00:59.756 --> 00:01:04.912
+This one matters: the volunteer named here is the person whose app will show this project.
+
+00:01:05.483 --> 00:01:10.949
+Set the start and end dates, an optional budget, and link it to the programme we just created.
+
+00:01:10.949 --> 00:01:15.841
+The budget is optional, but it helps when you report on the cost of each field operation.
+
+00:01:17.165 --> 00:01:18.929
+Location is required.
+
+00:01:18.929 --> 00:01:22.140
+Choose the country, then the state, then the city.
+
+00:01:22.140 --> 00:01:27.018
+Each list narrows as you go, and Other City covers anywhere that isn’t listed.
+
+00:01:27.583 --> 00:01:31.871
+Create the project, and it appears in the list, ready for the field team.
+
+00:01:33.680 --> 00:01:44.038
+If a volunteer ever says a project is missing from their app, check three things: they’re named as the project’s volunteer, the project is active, and their own user account is active.
+
+00:01:44.604 --> 00:01:50.828
+Next up, clinical reference data: the specialities, symptoms, and medicines that the rest of the system relies on.

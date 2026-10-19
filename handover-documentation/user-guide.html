@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthApp Admin — User Guide</title>
+<style>
+  :root{
+    --navy:#093E62; --orange:#F98713; --ink:#0f172a; --body:#334155;
+    --muted:#64748b; --line:#e2e8f0; --bg:#ffffff; --soft:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font:15.5px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:920px;margin:0 auto;padding:48px 40px 80px}
+
+  .cover{border-bottom:3px solid var(--navy);padding-bottom:32px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--orange);font-weight:700;margin:0 0 10px}
+  h1{font-size:40px;line-height:1.12;margin:0 0 8px;color:var(--navy);letter-spacing:-.02em}
+  .sub{font-size:18.5px;color:var(--muted);margin:0 0 6px}
+  .cover p.lead{font-size:15.5px;color:var(--body);margin-top:20px;max-width:640px}
+
+  h2{font-size:24px;color:var(--navy);margin:48px 0 6px;padding-top:20px;
+    border-top:1px solid var(--line);letter-spacing:-.01em}
+  h2 .num{color:var(--orange);font-weight:800;margin-right:10px}
+  h3{font-size:17px;color:var(--ink);margin:28px 0 6px;font-weight:700}
+  h4{font-size:14.5px;color:var(--ink);margin:20px 0 4px;font-weight:700}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:5px 0}
+  a{color:var(--navy)}
+  strong{color:var(--ink)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#eef2f7;
+    color:#0b3a5c;padding:1.5px 5px;border-radius:4px}
+
+  /* screenshots */
+  figure{margin:22px 0 26px;page-break-inside:avoid;break-inside:avoid}
+  figure img{
+    width:100%;height:auto;display:block;border:1px solid var(--line);
+    border-radius:8px;box-shadow:0 1px 3px rgba(15,23,42,.07);
+  }
+  figcaption{
+    font-size:13.2px;color:var(--muted);margin-top:9px;line-height:1.55;
+    padding-left:12px;border-left:3px solid var(--orange);
+  }
+  figcaption b{color:var(--ink);display:block;font-size:13.2px;margin-bottom:1px}
+
+  .steps{counter-reset:st;list-style:none;padding-left:0;margin:14px 0}
+  .steps>li{
+    counter-increment:st;position:relative;padding-left:40px;margin:12px 0;
+  }
+  .steps>li::before{
+    content:counter(st);position:absolute;left:0;top:1px;
+    width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+
+  .note,.warn,.tip{border-left:4px solid;padding:13px 17px;margin:18px 0;
+    border-radius:0 6px 6px 0;font-size:14.5px}
+  .note{border-color:var(--navy);background:#eff6fb}
+  .warn{border-color:#d97706;background:#fffbeb}
+  .tip{border-color:#059669;background:#ecfdf5}
+  .note strong,.warn strong,.tip strong{display:block;margin-bottom:3px}
+
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;
+    font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:var(--soft)}
+
+  .toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;
+    padding:24px 28px;margin:32px 0}
+  .toc h2{border:none;margin:0 0 12px;padding:0;font-size:18px}
+  .toc ol{columns:2;column-gap:36px;padding-left:20px;margin:0;font-size:14px}
+  .toc li{margin:4px 0;break-inside:avoid}
+  .toc a{text-decoration:none;color:var(--body)}
+
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);text-align:center}
+
+  @media print{
+    body{font-size:10.8pt}
+    .page{max-width:none;padding:0}
+    h2{page-break-after:avoid}
+    h3,h4{page-break-after:avoid}
+    figure,table,.note,.warn,.tip,.steps>li{page-break-inside:avoid}
+    .toc{page-break-after:always}
+    figure img{box-shadow:none}
+    a{text-decoration:none;color:var(--ink)}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <p class="eyebrow">Client Handover Document &mdash; 3 of 3</p>
+  <h1>HealthApp Admin</h1>
+  <p class="sub">User Guide</p>
+  <p class="lead">A step-by-step guide to using the HealthApp administration panel,
+  from signing in for the first time through to reviewing clinical records and
+  scheduling patient consultations. No technical knowledge is assumed.</p>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#u1">Before you begin</a></li>
+    <li><a href="#u2">Signing in</a></li>
+    <li><a href="#u3">Finding your way around</a></li>
+    <li><a href="#u4">The Console dashboard</a></li>
+    <li><a href="#u5">How every list screen works</a></li>
+    <li><a href="#u6">Step 1 — Programmes</a></li>
+    <li><a href="#u7">Step 2 — Projects</a></li>
+    <li><a href="#u8">Step 3 — Specialities</a></li>
+    <li><a href="#u9">Step 4 — Symptoms</a></li>
+    <li><a href="#u10">Step 5 — Questions</a></li>
+    <li><a href="#u11">Step 6 — Medicines</a></li>
+    <li><a href="#u12">Managing patients</a></li>
+    <li><a href="#u13">Clinical records</a></li>
+    <li><a href="#u14">Scheduling a video call</a></li>
+    <li><a href="#u15">Users and roles</a></li>
+    <li><a href="#u16">Your profile and security</a></li>
+    <li><a href="#u17">Editing and deleting safely</a></li>
+    <li><a href="#u18">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="u1"><span class="num">1</span>Before you begin</h2>
+
+<p><strong>What this system does.</strong> HealthApp manages community healthcare
+programmes. Field volunteers use a mobile app to register patients and record
+consultations; you use this web panel to set up the programmes, review what the
+volunteers submit, make clinical decisions and arrange follow-up video calls.</p>
+
+<h3>Who does what</h3>
+<table>
+<thead><tr><th style="width:22%">Role</th><th>What they do in this panel</th></tr></thead>
+<tbody>
+<tr><td><strong>Super Admin</strong></td><td>Complete access to everything, including creating roles. Usually one or two people.</td></tr>
+<tr><td><strong>Admin</strong></td><td>Day-to-day administration: programmes, projects, patients, records, users.</td></tr>
+<tr><td><strong>Doctor</strong></td><td>Reviews clinical records, sets patient status, prescribes, joins video calls.</td></tr>
+<tr><td><strong>GP</strong></td><td>General practitioner attached to projects; reviews records and takes calls.</td></tr>
+<tr><td><strong>Volunteer</strong></td><td>Works in the field on the <em>mobile app</em>. Volunteers do not sign in to this web panel.</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+  <strong>You will only see what your role allows</strong>
+  If a menu item described in this guide is not visible to you, your role does not
+  have permission for it. Ask an administrator rather than assuming something is broken.
+</div>
+
+<h3>What you need</h3>
+<ul>
+  <li>A modern web browser — Chrome, Edge, Firefox or Safari.</li>
+  <li>The address of your HealthApp site, ending in <code>/admin</code>.</li>
+  <li>Your email address and password, provided by your administrator.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="u2"><span class="num">2</span>Signing in</h2>
+
+<ol class="steps">
+  <li>Open your browser and go to your HealthApp address followed by <code>/admin</code>.</li>
+  <li>Enter your <strong>email address</strong> and <strong>password</strong>.</li>
+  <li>Tick <strong>Remember me</strong> if you are on your own device — this keeps you
+      signed in for longer. Leave it unticked on a shared computer.</li>
+  <li>Click <strong>Sign in</strong>.</li>
+</ol>
+
+<figure>
+  <img src="screenshots/01-login.png" alt="HealthApp Admin sign-in screen">
+  <figcaption><b>The sign-in screen</b>
+  Enter the email address and password supplied by your administrator. The
+  <em>Forgot password?</em> link emails you a reset link. For security, sign-in is
+  limited to five attempts every ten minutes — if you are locked out, wait ten
+  minutes and try again.</figcaption>
+</figure>
+
+<div class="tip">
+  <strong>Password requirements</strong>
+  Passwords must be at least 12 characters and include upper and lower case letters,
+  a number and a symbol. The system also rejects passwords that have appeared in
+  known public data breaches, so choose something unique to this system.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u3"><span class="num">3</span>Finding your way around</h2>
+
+<p>Every screen shares the same layout:</p>
+
+<ul>
+  <li><strong>The sidebar (left)</strong> lists every area you can access. The number
+      beside each item is the current record count, so you can see at a glance how much
+      data each area holds. Your current location is highlighted.</li>
+  <li><strong>The top bar</strong> carries the HealthApp logo — click it to return to the
+      Console — and your account avatar on the far right, which opens the menu for your
+      profile and sign-out.</li>
+  <li><strong>The breadcrumb</strong> just above each page title (for example
+      <em>Specialities &rsaquo; List</em>) shows where you are and lets you step back.</li>
+</ul>
+
+<p>The sidebar is grouped: the main clinical and programme areas sit at the top, and
+user administration sits below under <strong>Filament Shield</strong>.</p>
+
+<!-- ============================================================ -->
+<h2 id="u4"><span class="num">4</span>The Console dashboard</h2>
+
+<p><strong>Console</strong> is your home screen and the first thing you see after signing
+in. It answers "what is happening right now?" at a glance and refreshes on its own —
+you do not need to reload the page.</p>
+
+<figure>
+  <img src="screenshots/02-dashboard.png" alt="Operations Console dashboard with KPI tiles and trend charts">
+  <figcaption><b>The Operations Console</b>
+  The <em>Overview</em> band shows eight live figures — total patients, new this month,
+  active patients, clinical records, records this month, active projects, scheduled
+  calls and care-team size — each with a small trend line and a comparison against
+  last month. Below, <em>Trends</em> charts patient registrations and records logged
+  over the last twelve months. Scrolling further reveals Clinical Operations: case mix
+  by record type, volunteer workload, recent records and upcoming calls.</figcaption>
+</figure>
+
+<div class="tip">
+  <strong>Use the dashboard as your daily starting point</strong>
+  The <em>Upcoming Calls</em> and <em>Recent Records</em> panels near the bottom are the
+  fastest way into your day's work — rows link straight through to the record concerned.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u5"><span class="num">5</span>How every list screen works</h2>
+
+<p>Specialities, Programmes, Patients, Records and every other area share one common
+table design. Learn it once and you can use every screen in the system.</p>
+
+<figure>
+  <img src="screenshots/03-specialities-list.png" alt="Specialities list screen showing the standard table layout">
+  <figcaption><b>The standard list screen</b>
+  Working clockwise from the top right: the <strong>New</strong> button creates a record;
+  <strong>Search</strong> filters as you type; the <strong>funnel icon</strong> opens filters
+  (the badge shows how many are active); the <strong>columns icon</strong> lets you show or
+  hide columns. Click any column heading with an arrow to sort by it. Each row has
+  <strong>Edit</strong> and <strong>Delete</strong> actions on the right, and the tick boxes on
+  the left select multiple rows for bulk actions. The footer shows the result count and
+  a <strong>Per page</strong> selector.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/93-table-search.png" alt="Search box filtering a large question list">
+  <figcaption><b>Searching</b>
+  Type into the search box and the table narrows immediately — there is no need to press
+  Enter. Here, searching the 146 questions for "pain" leaves only the jaw, tooth and neck
+  pain entries. An <strong>Active filters</strong> bar appears below showing what is
+  currently applied; click the small &times; on a chip to remove that one, or the &times;
+  on the right to clear everything and see the full list again.</figcaption>
+</figure>
+
+<div class="note">
+  <strong>Two ways of adding records</strong>
+  Simpler areas — Specialities, Programmes, Projects, Symptoms, Medicines — open a
+  <em>pop-up window</em> when you click <strong>New</strong>. More detailed areas —
+  Patients, Records, Questions, Users — open a <em>full page</em> form. Both work the same
+  way; the pop-up is simply quicker for short forms.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u6"><span class="num">6</span>Step 1 &mdash; Programmes</h2>
+
+<p>Set-up runs in a specific order, because each stage depends on the one before it.
+<strong>Programmes come first.</strong> A programme is a top-level healthcare initiative —
+for example "Rural Maternal Health 2026". Patients, projects and records all attach to
+a programme.</p>
+
+<figure>
+  <img src="screenshots/05-programs-list.png" alt="Programs list screen">
+  <figcaption><b>Programmes list</b>
+  Shows every programme with its status and dates. Use the status badge to see at a
+  glance which programmes are currently running.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>Click <strong>Programs</strong> in the sidebar.</li>
+  <li>Click <strong>New Program</strong>.</li>
+  <li>Enter the <strong>Name</strong> and an optional <strong>Description</strong>.</li>
+  <li>Set <strong>Status</strong> to <em>Active</em> so it can be used.</li>
+  <li>Click <strong>Create</strong>.</li>
+</ol>
+
+<figure>
+  <img src="screenshots/06-programs-create.png" alt="Create Program dialog">
+  <figcaption><b>Creating a programme</b>
+  A short pop-up form. <em>Create &amp; create another</em> saves this one and immediately
+  reopens a blank form — useful when adding several programmes in a row.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="u7"><span class="num">7</span>Step 2 &mdash; Projects</h2>
+
+<p>A project is a programme <em>running in a particular place, over a particular period,
+with a particular team</em>. One programme can have many projects.</p>
+
+<figure>
+  <img src="screenshots/07-projects-list.png" alt="Projects list screen">
+  <figcaption><b>Projects list</b>
+  Each row shows the project's dates, budget and status, so you can see which field
+  operations are active.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/08-projects-create.png" alt="Create Project dialog with location, team and budget fields">
+  <figcaption><b>Creating a project</b>
+  Fill in the name, then assign the team: <strong>Doctors / GP</strong> accepts several
+  people, <strong>Volunteer</strong> is the field worker who will collect data on the mobile
+  app. Set the <strong>Start</strong> and <strong>End Date</strong>, an optional
+  <strong>Budget</strong>, and link it to a <strong>Programme</strong>. Location is required —
+  choose <strong>Country</strong>, then <strong>State</strong>, then <strong>City</strong>
+  (the lists narrow as you go). Use <strong>Other City</strong> for a location not in the list.
+  Fields marked with a red asterisk are compulsory.</figcaption>
+</figure>
+
+<div class="tip">
+  <strong>Assign the volunteer carefully</strong>
+  The volunteer named here is the person whose mobile app will show this project.
+  If a volunteer reports that a project is missing from their app, check this field first.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u8"><span class="num">8</span>Step 3 &mdash; Specialities</h2>
+
+<p>Specialities are the medical disciplines used for reference across the system —
+Cardiologists, Dermatologists, Paediatricians and so on.</p>
+
+<figure>
+  <img src="screenshots/04-specialities-create.png" alt="Create Speciality dialog">
+  <figcaption><b>Creating a speciality</b>
+  Enter the name and choose <strong>Active</strong> or <strong>Inactive</strong>.
+  Marking something inactive keeps it in the system for historical reference but removes
+  it from the lists people choose from — this is almost always better than deleting it.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="u9"><span class="num">9</span>Step 4 &mdash; Symptoms</h2>
+
+<p>Symptoms drive the questionnaire the volunteers work through on the mobile app.
+Each symptom belongs to a <strong>body section</strong> (Head, Chest, Abdomen and so on).</p>
+
+<figure>
+  <img src="screenshots/13-symptoms-list.png" alt="Symptoms list showing body section, tag and critical badges">
+  <figcaption><b>Symptoms list</b>
+  Each symptom shows its body section and two badges: whether it is <em>Active</em>, and
+  whether it is <em>Critical</em>. Marking a symptom critical flags it for urgent clinical
+  attention when a patient reports it.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/14-symptoms-create.png" alt="Create Symptom dialog">
+  <figcaption><b>Creating a symptom</b>
+  Give it a name, choose the <strong>Body Section</strong> it belongs to, and optionally add
+  a <strong>Tag</strong> for grouping. Set the <strong>Active</strong> and
+  <strong>Critical</strong> switches as appropriate.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="u10"><span class="num">10</span>Step 5 &mdash; Questions</h2>
+
+<p>This is the most important set-up area. Questions form a <strong>branching
+questionnaire</strong>: the answer a patient gives determines which question comes next.
+This is what allows a volunteer with no clinical training to carry out a structured
+triage in the field.</p>
+
+<figure>
+  <img src="screenshots/15-questions-list.png" alt="Questions list screen">
+  <figcaption><b>Questions list</b>
+  Typically the largest list in the system. Use the search box to find a question by its
+  wording, and sort by <em>Question Index</em> to see the intended order within a symptom.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/16-questions-create.png" alt="Create Question form with rich text editor and answers repeater">
+  <figcaption><b>Building a question and its branches</b>
+  Choose the <strong>Gender / Category</strong> the question applies to and the
+  <strong>Symptom</strong> it belongs to. <strong>Question Index</strong> controls the order.
+  Write the question in the formatting toolbar area — you can use bold, lists, links and
+  images. Then, under <strong>Answers</strong>, add each possible answer. Every answer has a
+  <strong>Next Question</strong> setting: choose the question that should follow if the
+  patient gives that answer, or <em>None (End Flow)</em> to finish the questionnaire there.
+  Click <strong>Add to answers</strong> for each additional option.</figcaption>
+</figure>
+
+<div class="warn">
+  <strong>Plan the flow before you build it</strong>
+  Because each answer points to the next question, it is easy to create a loop or a dead
+  end. Sketch the flow on paper first, create all the questions, and then go back and set
+  the <em>Next Question</em> links — you cannot link to a question that does not exist yet.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u11"><span class="num">11</span>Step 6 &mdash; Medicines</h2>
+
+<p>The medicine catalogue that clinicians choose from when reviewing a record.</p>
+
+<figure>
+  <img src="screenshots/17-medicines-list.png" alt="Medicines list screen">
+  <figcaption><b>Medicines list</b>
+  Shows each medicine with its type and dosage.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/18-medicines-create.png" alt="Create Medicine dialog">
+  <figcaption><b>Adding a medicine</b>
+  Enter the name, type and dosage, and select one or more <strong>Symptoms</strong> the
+  medicine relates to. This association is what allows the system to suggest relevant
+  medicines when a clinician is reviewing a record for those symptoms.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="u12"><span class="num">12</span>Managing patients</h2>
+
+<p>Patients are usually created by volunteers on the mobile app, but you can also add
+and edit them here.</p>
+
+<figure>
+  <img src="screenshots/09-patients-list.png" alt="Patients list screen">
+  <figcaption><b>Patients list</b>
+  Newest patients appear first. Search by name or file number to find someone quickly.
+  This screen also offers an <strong>Export</strong> action, which downloads the list as a
+  CSV file you can open in Excel.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/10-patients-create.png" alt="Create Patient form with demographics, vitals and file uploads">
+  <figcaption><b>The patient form</b>
+  The longest form in the system, arranged in two columns.
+  <strong>Name</strong>, <strong>File Number</strong>, <strong>Gender</strong> and
+  <strong>Preferred Physician</strong> are required. Beyond the basics you can record
+  contact details, date of birth, reason for visit, family health history, general
+  health, current medication, occupation, and test results such as malaria and HIV.
+  Scrolling further reveals vital signs — blood pressure, heart rate, temperature,
+  oxygen saturation, height and weight.
+  <br><br>
+  The <strong>Drag &amp; Drop your files or Browse</strong> areas attach documents:
+  general health files, medication files uploaded by the patient, test results and a
+  profile photo. Drag a file onto the box or click <em>Browse</em> to pick one.</figcaption>
+</figure>
+
+<div class="tip">
+  <strong>File Number must be unique</strong>
+  Each patient needs a distinct file number — the system will not let you save a
+  duplicate. Agree a numbering convention with your team before you start.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u13"><span class="num">13</span>Clinical records</h2>
+
+<p>A record is a single clinical encounter with a patient. This is where the daily
+clinical work happens: volunteers submit records from the field, and doctors and GPs
+review them here.</p>
+
+<figure>
+  <img src="screenshots/11-records-list.png" alt="Records list screen">
+  <figcaption><b>Records list</b>
+  Newest first. Filter by patient to see one person's complete history, and export the
+  list to CSV for reporting.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/12-records-create.png" alt="Create Record form with patient, clinical team, status and attachments">
+  <figcaption><b>The record form</b>
+  Start by choosing the <strong>Patient</strong> — this is the only required field, and
+  selecting it loads a collapsible <em>Patient Summary</em> panel showing that patient's
+  details and uploaded documents, so you have their history to hand while you work.
+  <br><br>
+  Assign the clinical team using <strong>Doctors</strong>, <strong>GP</strong> and
+  <strong>Volunteer</strong> — each list only offers people who hold that role. Link the
+  record to a <strong>Project</strong> and <strong>Programme</strong>, select any
+  <strong>Medicines</strong>, and set the <strong>Status</strong> (see the table below).
+  Add free-text <strong>Notes</strong>, a <strong>Record Type</strong>, and drag in any
+  <strong>Attachments</strong> such as scans or lab reports.</figcaption>
+</figure>
+
+<h3>Patient status — what each value means</h3>
+<p>The status you set tells everyone else what needs to happen next, so keep it current.</p>
+
+<table>
+<thead><tr><th style="width:34%">Status</th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><td><strong>Normal</strong></td><td>Nothing of concern found.</td></tr>
+<tr><td><strong>Critical</strong></td><td>Urgent clinical attention is needed.</td></tr>
+<tr><td><strong>Medicine Prescribed</strong></td><td>Medication has been prescribed for the patient.</td></tr>
+<tr><td><strong>Required Specialist Doctor</strong></td><td>The case needs referral to a specialist.</td></tr>
+<tr><td><strong>No Treatment Required</strong></td><td>Reviewed, and no treatment is necessary.</td></tr>
+<tr><td><strong>Required Additional Reports</strong></td><td>Waiting on further tests or documents.</td></tr>
+<tr><td><strong>Video call Scheduled</strong></td><td>A consultation has been arranged. <em>The system sets this for you</em> when you schedule a call.</td></tr>
+<tr><td><strong>Treatment Complete</strong></td><td>The episode of care is finished.</td></tr>
+</tbody>
+</table>
+
+<h3>Working within a saved record</h3>
+<p>Once a record is saved, open it again and you will find additional panels below the
+main form:</p>
+<ul>
+  <li><strong>Calls</strong> — schedule and review video consultations for this record.</li>
+  <li><strong>Prescriptions</strong> — add medicine name, dosage, frequency and instructions.</li>
+  <li><strong>Comments</strong> — a running discussion thread between the care team.
+      Use this to hand a case over rather than emailing about it, so the conversation
+      stays attached to the record.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="u14"><span class="num">14</span>Scheduling a video call</h2>
+
+<p>When a patient needs to speak to a clinician, schedule a call from their record.
+The system creates a Zoom meeting and emails everyone involved automatically.</p>
+
+<ol class="steps">
+  <li>Open the record for the patient concerned.</li>
+  <li>Find the <strong>Calls</strong> panel (or use the <strong>Schedule Call</strong> action
+      in the page header).</li>
+  <li>Confirm the <strong>Patient</strong>, <strong>Volunteer</strong> and
+      <strong>Doctor / GP</strong>. These are filled in from the record, so usually you can
+      leave them as they are.</li>
+  <li>Choose the <strong>Date</strong>, then the <strong>Start</strong> and
+      <strong>End time</strong>.</li>
+  <li>Give the call a <strong>Room Name</strong> so it is easy to identify later.</li>
+  <li>Save.</li>
+</ol>
+
+<p>Three things then happen on their own:</p>
+<ul>
+  <li>A <strong>Zoom meeting is created</strong> and its join link is stored on the call.</li>
+  <li>An <strong>email is sent</strong> to the patient, the volunteer and the assigned
+      clinician with the date, time and joining link.</li>
+  <li>The record's <strong>patient status changes to "Video call Scheduled"</strong> — unless
+      a clinician has already set a more specific status, which is never overwritten.</li>
+</ul>
+
+<div class="note">
+  <strong>If a call saves but no link or email arrives</strong>
+  The call itself is always saved even if Zoom or email is unavailable — this is
+  deliberate, so you never lose the booking. If the link or notification is missing,
+  report it to your technical support contact; it usually indicates a Zoom or mail
+  configuration problem rather than anything you did wrong.
+</div>
+
+<p>Scheduled calls across all patients are listed under their own area, and the
+<em>Upcoming Calls</em> panel on the Console shows what is coming up next.</p>
+
+<!-- ============================================================ -->
+<h2 id="u15"><span class="num">15</span>Users and roles</h2>
+
+<p>These two areas sit under <strong>Filament Shield</strong> in the sidebar and are
+normally restricted to administrators.</p>
+
+<figure>
+  <img src="screenshots/19-users-list.png" alt="Users list showing roles and active status">
+  <figcaption><b>Users list</b>
+  Every account with its assigned roles and whether it is active. Use this to check at a
+  glance who has access to what.</figcaption>
+</figure>
+
+<h3>Adding a user</h3>
+<figure>
+  <img src="screenshots/20-users-create.png" alt="Create User form with roles multi-select">
+  <figcaption><b>Creating a user account</b>
+  Enter the person's name, email address and an initial password, then assign one or
+  more <strong>Roles</strong> — this is what determines everything they can see and do.
+  For GPs and volunteers you can also link the doctors they work with. Leave
+  <strong>Active</strong> switched on so they can sign in.</figcaption>
+</figure>
+
+<div class="tip">
+  <strong>Deactivate rather than delete</strong>
+  When someone leaves, switch <strong>Active</strong> off instead of deleting the account.
+  This immediately blocks access while preserving their name against the records and
+  comments they created, so your clinical history stays intact and auditable.
+</div>
+
+<h3>Roles and permissions</h3>
+<figure>
+  <img src="screenshots/21-shield-roles-list.png" alt="Roles list screen">
+  <figcaption><b>Roles list</b>
+  The roles available in the system, each showing how many permissions it carries.</figcaption>
+</figure>
+
+<figure>
+  <img src="screenshots/22-shield-roles-create.png" alt="Create Role screen with per-resource permission checkboxes">
+  <figcaption><b>Editing what a role can do</b>
+  Permissions are grouped by area. For each one you can allow <strong>View</strong>,
+  <strong>View Any</strong>, <strong>Create</strong>, <strong>Update</strong>,
+  <strong>Delete</strong> and more. <strong>Select all</strong> within a group grants
+  everything for that area, and the <strong>Select All</strong> switch at the top grants
+  every permission in the system. Leave <strong>Guard Name</strong> as <code>web</code>.</figcaption>
+</figure>
+
+<div class="warn">
+  <strong>Take care when changing roles</strong>
+  Removing a permission takes effect immediately for everyone holding that role. Before
+  changing a role that people are actively using, consider creating a new role and
+  moving one user across to test it first.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u16"><span class="num">16</span>Your profile and security</h2>
+
+<p>Click your avatar in the top-right corner and choose <strong>Profile</strong>.</p>
+
+<figure>
+  <img src="screenshots/91-profile.png" alt="Profile screen with name, email and new password fields">
+  <figcaption><b>Your profile</b>
+  Update your display name and email address, or set a new password. Leave the password
+  field blank if you only want to change your name or email. Click
+  <strong>Save changes</strong> when done.</figcaption>
+</figure>
+
+<h3>Two-factor authentication</h3>
+<p>The system supports two-factor authentication, which asks for a six-digit code from
+an app such as Google Authenticator or Microsoft Authenticator in addition to your
+password. Because this panel holds patient data, <strong>enabling it is strongly
+recommended</strong> for every administrator and clinician account. You will find the
+option in your profile area where it has been enabled for your organisation.</p>
+
+<div class="tip">
+  <strong>Save your recovery codes</strong>
+  When you set up two-factor authentication you are shown a set of recovery codes.
+  Store them somewhere safe and separate from your phone — they are the only way back
+  into your account if you lose the device.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="u17"><span class="num">17</span>Editing and deleting safely</h2>
+
+<h3>Editing</h3>
+<p>Click <strong>Edit</strong> on any row. Simple areas open a pop-up; detailed ones open a
+full page. Make your changes and save.</p>
+
+<figure>
+  <img src="screenshots/90-speciality-edit.png" alt="Edit Speciality dialog pre-filled with existing values">
+  <figcaption><b>Editing an existing record</b>
+  The form opens pre-filled with the current values. Change what you need and click
+  <strong>Save changes</strong>, or <strong>Cancel</strong> to close without saving.</figcaption>
+</figure>
+
+<h3>Deleting</h3>
+<figure>
+  <img src="screenshots/92-delete-confirm.png" alt="Delete confirmation dialog">
+  <figcaption><b>Delete confirmation</b>
+  Deleting always asks you to confirm first. Read which record is named in the dialog
+  before confirming — the button is easy to click by reflex.</figcaption>
+</figure>
+
+<div class="warn">
+  <strong>Prefer "Inactive" over "Delete"</strong>
+  Deleting reference data — a symptom, a medicine, a programme — can break the records
+  that already point at it, and the deletion cannot be undone from within the panel.
+  Setting <strong>Status</strong> to <em>Inactive</em> achieves the same practical result:
+  the item disappears from selection lists but existing records keep working.
+  Reserve deletion for genuine mistakes, such as a duplicate created moments ago.
+</div>
+
+<h3>Bulk actions</h3>
+<p>Tick the boxes on the left of several rows and a bulk action bar appears above the
+table, letting you act on all of them at once. The same caution applies — bulk delete
+removes every selected row.</p>
+
+<!-- ============================================================ -->
+<h2 id="u18"><span class="num">18</span>Troubleshooting</h2>
+
+<table>
+<thead><tr><th style="width:36%">Problem</th><th>What to do</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>"Too many login attempts"</strong></td>
+  <td>Sign-in allows five attempts every ten minutes. Wait ten minutes and try again, or use <em>Forgot password?</em></td>
+</tr>
+<tr>
+  <td><strong>I forgot my password</strong></td>
+  <td>Click <em>Forgot password?</em> on the sign-in screen. A reset link is emailed to you. Check your spam folder if it does not arrive.</td>
+</tr>
+<tr>
+  <td><strong>A menu item is missing</strong></td>
+  <td>Your role does not have permission for that area. Ask an administrator to review your role.</td>
+</tr>
+<tr>
+  <td><strong>The form will not save</strong></td>
+  <td>A required field is empty or invalid. Scroll up — fields in error are highlighted in red with a message underneath. Required fields are marked with a red asterisk.</td>
+</tr>
+<tr>
+  <td><strong>A file will not upload</strong></td>
+  <td>Check the file size and type. Very large files may exceed the server limit — try a smaller or compressed version, and report it if the problem persists.</td>
+</tr>
+<tr>
+  <td><strong>A dropdown is empty</strong></td>
+  <td>The underlying data has not been created yet, or all of it is marked inactive. For example, <em>Preferred Physician</em> is empty until doctor accounts exist. Follow the set-up order in sections 6 to 11.</td>
+</tr>
+<tr>
+  <td><strong>A patient or record is missing</strong></td>
+  <td>Clear the search box and reset any active filters — the funnel icon shows a badge with the number of filters applied. Also check you are looking at the right programme.</td>
+</tr>
+<tr>
+  <td><strong>Dashboard figures look wrong</strong></td>
+  <td>Figures are cached briefly for speed and refresh every minute or two. Wait a moment and reload before reporting it.</td>
+</tr>
+<tr>
+  <td><strong>A volunteer cannot see a project</strong></td>
+  <td>Check the project's <strong>Volunteer</strong> field names that person, that the project is <em>Active</em>, and that the volunteer's user account is active.</td>
+</tr>
+<tr>
+  <td><strong>Video call has no Zoom link</strong></td>
+  <td>The booking is saved regardless, but the Zoom connection may be unavailable. Report it to technical support.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Good working habits</h3>
+<ul>
+  <li>Keep patient status current — it is how the rest of the team knows what to do next.</li>
+  <li>Use the comments thread on a record rather than email, so context stays with the case.</li>
+  <li>Deactivate instead of deleting, for both people and reference data.</li>
+  <li>Never share your login. Every action is recorded against the account that performed
+      it, so a shared login makes the audit trail meaningless.</li>
+  <li>Sign out when using a shared or public computer.</li>
+</ul>
+
+<footer>
+  HealthApp Admin &mdash; User Guide &middot; 29 July 2026<br>
+  Companion documents: <strong>technical-documentation.pdf</strong> &middot; <strong>repository-info.txt</strong>
+</footer>
+
+</div>
+</body>
+</html>

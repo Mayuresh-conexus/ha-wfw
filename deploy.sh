@@ -25,6 +25,11 @@ COMPOSER_BIN="${COMPOSER_BIN:-composer}"
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$APP_DIR"
 
+# Server-specific files that are tracked in git but must NEVER be replaced by
+# the repo version (live DB credentials, server rewrite rules, storage symlink).
+# They are backed up before the pull and restored right after it.
+KEEP_FILES=(.env .htaccess public/.htaccess public/storage)
+
 LOG_FILE="$APP_DIR/storage/logs/deploy.log"
 LOCK_FILE="$APP_DIR/storage/framework/deploy.lock"
 mkdir -p "$APP_DIR/storage/logs" "$APP_DIR/storage/framework"
@@ -43,9 +48,39 @@ if [ -f "$LOCK_FILE" ]; then
 fi
 touch "$LOCK_FILE"
 
+BACKUP_DIR="$APP_DIR/storage/app/deploy-backup/$(date +%Y%m%d-%H%M%S)"
+RESTORE_PENDING=0
+
+backup_keep_files() {
+  mkdir -p "$BACKUP_DIR"
+  for f in "${KEEP_FILES[@]}"; do
+    if [ -e "$f" ] || [ -L "$f" ]; then
+      mkdir -p "$BACKUP_DIR/$(dirname "$f")"
+      cp -P -p "$f" "$BACKUP_DIR/$f"   # -P keeps symlinks as symlinks
+    fi
+  done
+  RESTORE_PENDING=1
+  log "Backed up server files to $BACKUP_DIR"
+}
+
+restore_keep_files() {
+  for f in "${KEEP_FILES[@]}"; do
+    if [ -e "$BACKUP_DIR/$f" ] || [ -L "$BACKUP_DIR/$f" ]; then
+      rm -f "$f"                       # removes file or symlink (not its target)
+      mkdir -p "$(dirname "$f")"
+      cp -P -p "$BACKUP_DIR/$f" "$f"
+    fi
+  done
+  RESTORE_PENDING=0
+  log "Restored server files (${KEEP_FILES[*]})"
+}
+
 MAINTENANCE_ON=0
 cleanup() {
   status=$?
+  if [ "$RESTORE_PENDING" = "1" ]; then
+    restore_keep_files || true
+  fi
   if [ "$MAINTENANCE_ON" = "1" ]; then
     "$PHP_BIN" artisan up >/dev/null 2>&1 || true
   fi
@@ -64,11 +99,16 @@ log "PHP: $("$PHP_BIN" -r 'echo PHP_VERSION;')"
 MAINTENANCE_ON=1
 
 # ---- 2. Pull code -----------------------------------------------------------
+backup_keep_files
+
 # Keep a copy of any manual edits made on the server before resetting.
-if ! git diff --quiet || ! git diff --cached --quiet; then
+# (KEEP_FILES are excluded here - they are handled by the backup above.)
+PATHSPEC=(. )
+for f in "${KEEP_FILES[@]}"; do PATHSPEC+=(":(exclude)$f"); done
+if ! git diff --quiet -- "${PATHSPEC[@]}" || ! git diff --cached --quiet -- "${PATHSPEC[@]}"; then
   STASH_MSG="deploy-autostash-$(date +%Y%m%d-%H%M%S)"
   log "Local changes found on server -> saved to git stash: $STASH_MSG"
-  git stash push -m "$STASH_MSG"
+  git stash push -m "$STASH_MSG" -- "${PATHSPEC[@]}"
 fi
 
 OLD_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo none)"
@@ -77,6 +117,9 @@ git checkout -q "$BRANCH" 2>/dev/null || git checkout -q -b "$BRANCH" "origin/$B
 git reset --hard "origin/$BRANCH"
 NEW_COMMIT="$(git rev-parse --short HEAD)"
 log "Code: $OLD_COMMIT -> $NEW_COMMIT"
+
+# Put the live .env / .htaccess / storage link back.
+restore_keep_files
 
 # ---- 3. PHP dependencies ----------------------------------------------------
 "$COMPOSER_BIN" install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress

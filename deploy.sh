@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# =============================================================================
+# HealthApp deploy script (Hostinger shared hosting)
+#
+# Usage (on the server, via SSH):
+#   cd ~/domains/wayforweb.info/public_html/healthapp
+#   bash deploy.sh
+#
+# What it does: pulls the latest `staging` branch, installs PHP dependencies,
+# runs migrations and rebuilds the Laravel caches.
+# It works only inside this folder, so other websites on the hosting are not
+# touched.
+#
+# Optional overrides:
+#   BRANCH=staging PHP_BIN=/opt/alt/php82/usr/bin/php bash deploy.sh
+#   SKIP_MIGRATE=1 bash deploy.sh
+# =============================================================================
+set -euo pipefail
+
+BRANCH="${BRANCH:-staging}"
+PHP_BIN="${PHP_BIN:-php}"
+COMPOSER_BIN="${COMPOSER_BIN:-composer}"
+
+# Always run from the folder that contains this script (the Laravel root).
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$APP_DIR"
+
+LOG_FILE="$APP_DIR/storage/logs/deploy.log"
+LOCK_FILE="$APP_DIR/storage/framework/deploy.lock"
+mkdir -p "$APP_DIR/storage/logs" "$APP_DIR/storage/framework"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG_FILE"; }
+
+# ---- Safety checks ----------------------------------------------------------
+[ -f artisan ] || { echo "ERROR: artisan not found in $APP_DIR"; exit 1; }
+[ -d .git ]    || { echo "ERROR: $APP_DIR is not a git repo (see first-time setup)"; exit 1; }
+[ -f .env ]    || { echo "ERROR: .env missing in $APP_DIR"; exit 1; }
+
+# Prevent two deploys running at the same time.
+if [ -f "$LOCK_FILE" ]; then
+  echo "ERROR: another deploy seems to be running (remove $LOCK_FILE if not)."
+  exit 1
+fi
+touch "$LOCK_FILE"
+
+MAINTENANCE_ON=0
+cleanup() {
+  status=$?
+  if [ "$MAINTENANCE_ON" = "1" ]; then
+    "$PHP_BIN" artisan up >/dev/null 2>&1 || true
+  fi
+  rm -f "$LOCK_FILE"
+  if [ $status -ne 0 ]; then
+    log "DEPLOY FAILED (exit $status). Site brought back up. Check output above."
+  fi
+}
+trap cleanup EXIT
+
+log "===== Deploy started (branch: $BRANCH) ====="
+log "PHP: $("$PHP_BIN" -r 'echo PHP_VERSION;')"
+
+# ---- 1. Maintenance mode ----------------------------------------------------
+"$PHP_BIN" artisan down --retry=15 || true
+MAINTENANCE_ON=1
+
+# ---- 2. Pull code -----------------------------------------------------------
+# Keep a copy of any manual edits made on the server before resetting.
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  STASH_MSG="deploy-autostash-$(date +%Y%m%d-%H%M%S)"
+  log "Local changes found on server -> saved to git stash: $STASH_MSG"
+  git stash push -m "$STASH_MSG"
+fi
+
+OLD_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo none)"
+git fetch origin "$BRANCH"
+git checkout -q "$BRANCH" 2>/dev/null || git checkout -q -b "$BRANCH" "origin/$BRANCH"
+git reset --hard "origin/$BRANCH"
+NEW_COMMIT="$(git rev-parse --short HEAD)"
+log "Code: $OLD_COMMIT -> $NEW_COMMIT"
+
+# ---- 3. PHP dependencies ----------------------------------------------------
+"$COMPOSER_BIN" install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+
+# ---- 4. Database migrations -------------------------------------------------
+if [ "${SKIP_MIGRATE:-0}" != "1" ]; then
+  "$PHP_BIN" artisan migrate --force
+else
+  log "Skipping migrations (SKIP_MIGRATE=1)"
+fi
+
+# ---- 5. Storage link (only if missing) --------------------------------------
+if [ ! -e public/storage ]; then
+  "$PHP_BIN" artisan storage:link || log "storage:link failed (create it manually if uploads 404)"
+fi
+
+# ---- 6. Rebuild caches ------------------------------------------------------
+"$PHP_BIN" artisan optimize:clear
+"$PHP_BIN" artisan config:cache
+"$PHP_BIN" artisan route:cache
+"$PHP_BIN" artisan view:cache
+
+# ---- 7. Permissions (this app only) -----------------------------------------
+chmod -R ug+rwX storage bootstrap/cache 2>/dev/null || true
+
+# ---- 8. Back online ---------------------------------------------------------
+"$PHP_BIN" artisan up
+MAINTENANCE_ON=0
+
+log "===== Deploy finished OK ($NEW_COMMIT) ====="

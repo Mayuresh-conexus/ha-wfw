@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:04,255
+Volunteer is the field worker who collects data on the mobile app.
+
+2
+00:00:04,255 --> 00:00:09,411
+This one matters: the volunteer named here is the person whose app will show this project.
+

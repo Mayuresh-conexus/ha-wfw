@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,189
+Keep it Active.
+
+2
+00:00:01,189 --> 00:00:06,189
+The Critical switch flags a symptom for urgent clinical attention whenever a patient reports it.
+
+3
+00:00:06,189 --> 00:00:09,783
+A cough on its own isn’t critical, so we’ll leave it set to No.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,516
+Set the start and end dates, an optional budget, and link it to the programme we just created.
+
+2
+00:00:05,516 --> 00:00:10,408
+The budget is optional, but it helps when you report on the cost of each field operation.
+

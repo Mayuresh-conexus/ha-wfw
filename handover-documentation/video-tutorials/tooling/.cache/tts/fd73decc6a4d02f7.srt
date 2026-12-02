@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:05,168
+Because each answer points to the next question, build from the end of the flow backwards.
+
+2
+00:00:05,168 --> 00:00:08,100
+You can only link to a question that already exists.
+
+3
+00:00:08,100 --> 00:00:10,769
+So we’ll create the blood question first.
+

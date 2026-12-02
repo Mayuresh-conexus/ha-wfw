@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:04,086
+Symptoms drive the questionnaire that volunteers work through on the mobile app.
+
+2
+00:00:04,086 --> 00:00:05,276
+Let’s add one.
+

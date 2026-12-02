@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:01,478
+Create the account.
+
+2
+00:00:01,478 --> 00:00:07,247
+In the next video, we’ll assign Ravi to a project, which is what makes it appear in his mobile app.
+

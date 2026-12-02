@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,814
+Location is required.
+
+2
+00:00:01,814 --> 00:00:05,025
+Choose the country, then the state, then the city.
+
+3
+00:00:05,025 --> 00:00:09,903
+Each list narrows as you go, and Other City covers anywhere that isn’t listed.
+

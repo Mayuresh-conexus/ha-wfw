@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:05,481
+Reason to visit, and family health history, give the reviewing clinician context before they open a record.
+

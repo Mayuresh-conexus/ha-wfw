@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:05,288
+Next up, video consultations: booking a call with Asha straight from this record.
+

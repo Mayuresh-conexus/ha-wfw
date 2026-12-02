@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:03,064
+Under Answers, add each possible answer.
+
+2
+00:00:03,064 --> 00:00:06,971
+For each one, Next Question chooses what to ask next.
+
+3
+00:00:06,971 --> 00:00:10,637
+Both answers here end the flow, so we leave them on None.
+

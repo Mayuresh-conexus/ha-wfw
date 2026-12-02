@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:08,810
+Further down, record the vital signs: blood pressure, heart rate, temperature, oxygen saturation, height, and weight.
+

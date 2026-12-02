@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,211
+Select medicines from the catalogue.
+
+2
+00:00:02,211 --> 00:00:05,528
+Here, the cough syrup we added to the catalogue earlier.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:03,317
+Click New record, and start by choosing the patient.
+
+2
+00:00:03,317 --> 00:00:05,324
+It’s the only required field.
+
+3
+00:00:05,324 --> 00:00:07,439
+Start typing a name to search.
+

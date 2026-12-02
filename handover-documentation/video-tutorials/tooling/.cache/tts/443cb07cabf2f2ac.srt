@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,324
+When a patient needs to speak to a clinician, you can book a video consultation straight from their record.
+
+2
+00:00:05,324 --> 00:00:09,230
+HealthApp creates the Zoom meeting and notifies everyone involved.
+

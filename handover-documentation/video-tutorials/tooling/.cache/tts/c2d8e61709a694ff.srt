@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:06,442
+Once a record is saved, three panels appear below the form: Calls, Prescriptions, and Comments.
+

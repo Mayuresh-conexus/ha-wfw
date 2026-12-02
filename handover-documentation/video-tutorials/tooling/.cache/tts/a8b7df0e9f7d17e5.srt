@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:04,615
+Then enter the name, the type, and the usual dosage, and make sure it’s active.
+
+2
+00:00:04,615 --> 00:00:08,677
+Here, a cough syrup, at ten millilitres per dose.
+

@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:10,408
+If a volunteer ever says a project is missing from their app, check three things: they’re named as the project’s volunteer, the project is active, and their own user account is active.
+

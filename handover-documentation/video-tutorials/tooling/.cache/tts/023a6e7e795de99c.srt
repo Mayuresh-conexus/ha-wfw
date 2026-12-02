@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:07,584
+A tip for bigger flows: sketch them on paper first, create all the questions, and then go back and set the Next Question links.
+
+2
+00:00:07,584 --> 00:00:12,355
+It’s much easier than building them in order, and it avoids loops and dead ends.
+

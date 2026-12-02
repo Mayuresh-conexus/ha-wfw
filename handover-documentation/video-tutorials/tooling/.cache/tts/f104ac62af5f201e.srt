@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:06,382
+Specialities are the medical disciplines, such as cardiology or paediatrics, used for reference across the system.
+
+2
+00:00:06,382 --> 00:00:10,120
+Adding one takes seconds: a name and a status.
+
+3
+00:00:10,120 --> 00:00:14,963
+Here, we’ll add pulmonologists, the specialists for lung and breathing conditions.
+

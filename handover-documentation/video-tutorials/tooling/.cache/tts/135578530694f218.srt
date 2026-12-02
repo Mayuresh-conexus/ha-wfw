@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:06,838
+When the episode of care is finished, Mark Treatment Complete at the top of the page sets the final status in one click.
+

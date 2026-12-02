@@ -1,0 +1,104 @@
+Live viewer: http://127.0.0.1:8130
+[03-programmes-projects] synthesising 12 narration clips…
+  scene 1/12 @0.1s (8.7s voice)
+  scene 2/12 @9.3s (7.0s voice)
+  scene 3/12 @16.7s (5.4s voice)  [action overran by 9.2s]
+  scene 4/12 @31.7s (8.4s voice)
+  scene 5/12 @40.6s (10.1s voice)  [action overran by 5.4s]
+  scene 6/12 @56.6s (9.1s voice)
+  scene 7/12 @66.1s (9.5s voice)
+  scene 8/12 @76.0s (10.5s voice)  [action overran by 0.8s]
+  scene 9/12 @87.7s (10.0s voice)
+  scene 10/12 @98.1s (4.4s voice)  [action overran by 1.3s]
+  scene 11/12 @104.2s (10.5s voice)
+  scene 12/12 @115.1s (6.3s voice)
+  trimmed 10.6s of dead air in 2 place(s)
+[03-programmes-projects] encoding 1628 frames, 113.1s…
+[03-programmes-projects] ✔ C:\xampp\htdocs\ha-wfw\handover-documentation\video-tutorials\videos\03-programmes-projects.mp4
+✔ 03-programmes-projects  113.1s
+[04-clinical-reference-data] synthesising 11 narration clips…
+  scene 1/11 @0.2s (13.3s voice)
+  scene 2/11 @14.0s (15.0s voice)  [action overran by 3.8s]
+  scene 3/11 @33.2s (12.4s voice)
+  scene 4/11 @46.0s (5.3s voice)
+  scene 5/11 @52.2s (9.4s voice)  [action overran by 3.1s]
+  scene 6/11 @65.2s (9.8s voice)
+  scene 7/11 @75.7s (4.8s voice)  [action overran by 1.2s]
+  scene 8/11 @82.2s (9.1s voice)
+  scene 9/11 @91.8s (8.7s voice)  [action overran by 4.0s]
+  scene 10/11 @105.0s (12.4s voice)
+  scene 11/11 @117.8s (4.9s voice)
+  trimmed 4.9s of dead air in 3 place(s)
+[04-clinical-reference-data] encoding 1744 frames, 120.0s…
+[04-clinical-reference-data] ✔ C:\xampp\htdocs\ha-wfw\handover-documentation\video-tutorials\videos\04-clinical-reference-data.mp4
+✔ 04-clinical-reference-data  120.0s
+[05-triage-questionnaire] synthesising 14 narration clips…
+  scene 1/14 @0.1s (10.7s voice)
+  scene 2/14 @11.2s (7.8s voice)
+  scene 3/14 @19.5s (12.4s voice)
+  scene 4/14 @32.4s (10.8s voice)
+  scene 5/14 @43.6s (11.1s voice)
+  scene 6/14 @55.5s (4.9s voice)
+  scene 7/14 @60.8s (10.7s voice)
+  scene 8/14 @72.0s (6.0s voice)  [action overran by 1.4s]
+  scene 9/14 @79.9s (13.5s voice)  [action overran by 9.4s]
+  scene 10/14 @103.2s (3.7s voice)
+  scene 11/14 @107.4s (8.8s voice)  [action overran by 3.3s]
+  scene 12/14 @120.0s (8.2s voice)
+  scene 13/14 @128.6s (12.4s voice)
+  scene 14/14 @141.5s (4.8s voice)
+  trimmed 8.8s of dead air in 2 place(s)
+[05-triage-questionnaire] encoding 1897 frames, 139.8s…
+[05-triage-questionnaire] ✔ C:\xampp\htdocs\ha-wfw\handover-documentation\video-tutorials\videos\05-triage-questionnaire.mp4
+✔ 05-triage-questionnaire  139.8s
+[06-patients] synthesising 12 narration clips…
+  scene 1/12 @0.1s (10.4s voice)
+  scene 2/12 @11.0s (10.7s voice)
+  scene 3/12 @22.1s (11.7s voice)
+  scene 4/12 @34.3s (3.9s voice)  [action overran by 1.4s]
+  scene 5/12 @40.1s (5.5s voice)  [action overran by 1.0s]
+  scene 6/12 @47.1s (4.8s voice)
+  scene 7/12 @52.4s (11.0s voice)  [action overran by 1.6s]
+  scene 8/12 @65.5s (8.9s voice)  [action overran by 4.6s]
+  scene 9/12 @79.4s (10.8s voice)
+  scene 10/12 @90.7s (5.4s voice)  [action overran by 1.0s]
+  scene 11/12 @97.6s (7.0s voice)
+  scene 12/12 @105.0s (4.5s voice)
+  trimmed 2.6s of dead air in 1 place(s)
+[06-patients] encoding 2227 frames, 109.0s…
+[06-patients] ✔ C:\xampp\htdocs\ha-wfw\handover-documentation\video-tutorials\videos\06-patients.mp4
+✔ 06-patients  109.0s
+[07-clinical-records] synthesising 15 narration clips…
+  scene 1/15 @0.1s (11.2s voice)
+  scene 2/15 @11.7s (9.3s voice)
+  scene 3/15 @21.4s (7.5s voice)
+  scene 4/15 @29.4s (7.9s voice)
+  scene 5/15 @37.7s (14.6s voice)  [action overran by 0.8s]
+  scene 6/15 @53.5s (9.1s voice)  [action overran by 2.2s]
+  scene 7/15 @65.3s (5.6s voice)
+  scene 8/15 @71.3s (11.3s voice)
+  scene 9/15 @83.0s (10.1s voice)  [action overran by 4.0s]
+  scene 10/15 @97.5s (6.5s voice)
+  scene 11/15 @104.5s (5.7s voice)  [action overran by 0.5s]
+  scene 12/15 @111.2s (10.8s voice)  [action overran by 7.4s]
+  scene 13/15 @129.8s (11.8s voice)  [action overran by 8.1s]
+  scene 14/15 @150.2s (6.9s voice)
+  scene 15/15 @157.5s (5.3s voice)
+  trimmed 13.5s of dead air in 3 place(s)
+[07-clinical-records] encoding 2623 frames, 151.5s…
+[07-clinical-records] ✔ C:\xampp\htdocs\ha-wfw\handover-documentation\video-tutorials\videos\07-clinical-records.mp4
+✔ 07-clinical-records  151.5s
+[08-video-consultations] synthesising 10 narration clips…
+  scene 1/10 @0.1s (9.3s voice)
+  scene 2/10 @9.8s (5.6s voice)  [action overran by 1.2s]
+  scene 3/10 @17.1s (2.8s voice)
+  scene 4/10 @20.3s (7.7s voice)
+  scene 5/10 @28.5s (6.5s voice)  [action overran by 1.1s]
+  scene 6/10 @36.5s (20.2s voice)
+  scene 7/10 @57.2s (16.2s voice)
+  scene 8/10 @73.8s (9.1s voice)
+  scene 9/10 @83.4s (7.6s voice)
+  scene 10/10 @91.4s (13.1s voice)
+[08-video-consultations] encoding 1244 frames, 107.0s…
+[08-video-consultations] ✔ C:\xampp\htdocs\ha-wfw\handover-documentation\video-tutorials\videos\08-video-consultations.mp4
+✔ 08-video-consultations  107.0s

@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:03,786
+This demo system isn’t connected to Zoom, so there’s no link here.
+
+2
+00:00:03,786 --> 00:00:07,596
+The booking itself is always saved, so nothing is lost.
+
+3
+00:00:07,596 --> 00:00:16,117
+If a link or email ever goes missing on your live system, report it to technical support: it usually means a Zoom or mail setting needs attention.
+

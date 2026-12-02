@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,990
+Add lifestyle details, keep the status Active, and click Create.
+
+2
+00:00:03,990 --> 00:00:10,745
+If a required field is missing, it’s highlighted in red with a message underneath, so you can fix it and save again.
+

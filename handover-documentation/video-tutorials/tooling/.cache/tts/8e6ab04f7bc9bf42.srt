@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:01,694
+Now assign the care team.
+
+2
+00:00:01,694 --> 00:00:07,427
+Each list only offers people who hold that role: doctors, GPs, and the volunteer.
+

@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:06,971
+Below that, the trend charts show patient registrations and clinical records logged over the last twelve months.
+

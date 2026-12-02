@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:04,795
+Preferred Physician records whether the patient would rather see a male or a female clinician.
+

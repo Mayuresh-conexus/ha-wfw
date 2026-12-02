@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,612
+A programme is a top-level healthcare initiative, for example, a year-long community wellness drive.
+
+2
+00:00:05,612 --> 00:00:06,899
+Let’s create one.
+

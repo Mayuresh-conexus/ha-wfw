@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:06,382
+Gender slash Category decides which patients see this question: male, female, or child.
+
+2
+00:00:06,382 --> 00:00:10,997
+Then choose the symptom it belongs to, and its position with Question Index.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,485
+Users live under Filament Shield, at the bottom of the sidebar.
+
+2
+00:00:03,485 --> 00:00:08,064
+This list shows every account, the roles it holds, and whether it’s active.
+

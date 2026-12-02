@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:07,524
+And back on the Console, the Upcoming Scheduled Calls panel shows what’s coming up next, with each row linking straight to its record.
+

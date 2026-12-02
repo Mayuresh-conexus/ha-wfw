@@ -1,0 +1,16 @@
+1
+00:00:00,050 --> 00:00:01,935
+Now the opening question.
+
+2
+00:00:01,935 --> 00:00:06,310
+Open New question again, and choose the same category and symptom.
+
+3
+00:00:06,310 --> 00:00:09,903
+This time the question index is one, so it’s asked first.
+
+4
+00:00:09,903 --> 00:00:13,413
+And the question is: how long have you had the cough?
+

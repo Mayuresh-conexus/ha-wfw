@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,764
+The Records list shows the newest first.
+
+2
+00:00:02,764 --> 00:00:09,194
+Use the filter to see one patient’s complete history, and Export records to download a CSV for reporting.
+

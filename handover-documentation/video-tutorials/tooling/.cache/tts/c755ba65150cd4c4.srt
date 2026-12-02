@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:07,259
+Everything starts at your site’s address, followed by slash admin. Enter the email address and password your administrator gave you.
+

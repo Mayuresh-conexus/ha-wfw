@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,863
+Now assign the care team.
+
+2
+00:00:01,863 --> 00:00:07,343
+Each list only offers people who hold that role: doctors, GPs, and the volunteer.
+
+3
+00:00:07,343 --> 00:00:14,507
+Here, Doctor Naresh Trehan as the doctor, Doctor Meera Joshi as the GP, and Ravi as the volunteer.
+

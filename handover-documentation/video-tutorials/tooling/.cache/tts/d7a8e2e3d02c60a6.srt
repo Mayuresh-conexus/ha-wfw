@@ -1,0 +1,16 @@
+1
+00:00:00,050 --> 00:00:01,802
+Finally, your own account.
+
+2
+00:00:01,802 --> 00:00:04,387
+Open the avatar menu and choose Profile.
+
+3
+00:00:04,387 --> 00:00:08,341
+Here you can update your name, your email address, and your password.
+
+4
+00:00:08,341 --> 00:00:12,223
+Leave the password blank if you’re only changing your name or email.
+

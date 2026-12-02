@@ -1,0 +1,16 @@
+1
+00:00:00,050 --> 00:00:03,004
+Submit, and three things happen on their own.
+
+2
+00:00:03,004 --> 00:00:06,790
+A Zoom meeting is created and its link is stored on the call.
+
+3
+00:00:06,790 --> 00:00:12,103
+An email goes to the patient, the volunteer, and the clinician, with the time and joining link.
+
+4
+00:00:12,103 --> 00:00:20,180
+And the record’s status changes to Video call Scheduled, unless a clinician has already set a more specific status, which is never overwritten.
+

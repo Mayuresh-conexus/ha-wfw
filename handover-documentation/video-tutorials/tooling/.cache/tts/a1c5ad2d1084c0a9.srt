@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,382
+Now the project.
+
+2
+00:00:01,382 --> 00:00:07,451
+A project is that programme running in a particular place, over a particular period, with a particular team.
+
+3
+00:00:07,451 --> 00:00:10,024
+One programme can have many projects.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,197
+The Questions list is usually the largest in the system.
+
+2
+00:00:03,197 --> 00:00:07,740
+Each question shows the symptom it belongs to, and the patient group it applies to.
+

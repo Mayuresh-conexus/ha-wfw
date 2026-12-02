@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:03,137
+Comments are a running discussion between the care team.
+
+2
+00:00:03,137 --> 00:00:09,002
+Use them to hand a case over, rather than email, so the conversation stays attached to the record.
+
+3
+00:00:09,002 --> 00:00:11,730
+Each comment shows who added it, and when.
+

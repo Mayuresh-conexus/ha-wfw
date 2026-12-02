@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,750
+Finally, your avatar in the top right opens the user menu.
+
+2
+00:00:03,750 --> 00:00:09,206
+From here you can edit your profile, and sign out when you’re done, especially on a shared computer.
+

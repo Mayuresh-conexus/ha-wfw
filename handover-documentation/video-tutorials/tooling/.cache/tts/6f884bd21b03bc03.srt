@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,168
+Give it a name, choose the body section it belongs to, and optionally add a tag for grouping.
+
+2
+00:00:05,168 --> 00:00:09,375
+We’ll call ours Chronic Cough, in the chest and respiratory section.
+

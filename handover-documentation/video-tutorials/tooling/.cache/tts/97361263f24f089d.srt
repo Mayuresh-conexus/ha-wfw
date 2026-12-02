@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,317
+In this video, we’ll set up the people who use HealthApp.
+
+2
+00:00:03,317 --> 00:00:09,531
+We’ll look at the roles, create accounts for a GP and a field volunteer, and see how permissions are controlled.
+

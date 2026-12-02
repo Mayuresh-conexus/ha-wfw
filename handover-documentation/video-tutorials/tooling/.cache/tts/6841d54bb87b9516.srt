@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:04,795
+Next, the medicine catalogue: the list clinicians choose from when they review a record.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,365
+The Patients list shows the newest patients first.
+
+2
+00:00:03,365 --> 00:00:10,612
+Search by name or file number, and use Export patients to download the list as a CSV file you can open in Excel.
+

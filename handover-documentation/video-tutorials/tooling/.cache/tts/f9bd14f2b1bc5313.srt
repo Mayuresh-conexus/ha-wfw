@@ -1,0 +1,20 @@
+1
+00:00:00,050 --> 00:00:01,574
+There are five roles.
+
+2
+00:00:01,574 --> 00:00:04,014
+Super admins have full access.
+
+3
+00:00:04,014 --> 00:00:06,574
+Admins handle day-to-day administration.
+
+4
+00:00:06,574 --> 00:00:10,757
+Doctors and GPs review clinical records and take video calls.
+
+5
+00:00:10,757 --> 00:00:15,456
+And volunteers work in the field, using the mobile app, rather than this panel.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:01,406
+Then click Create.
+
+2
+00:00:01,406 --> 00:00:08,401
+Tip: Create and create another saves this one and opens a fresh form, which is handy when you’re adding several.
+

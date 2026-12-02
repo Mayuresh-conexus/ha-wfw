@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,930
+Calls for every patient are listed together under Scheduled Calls.
+
+2
+00:00:03,930 --> 00:00:09,086
+It isn’t in the sidebar, so use the address slash admin slash scheduled calls.
+

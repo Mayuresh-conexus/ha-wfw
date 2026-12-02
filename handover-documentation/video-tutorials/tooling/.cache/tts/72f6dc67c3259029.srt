@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,538
+Click New patient.
+
+2
+00:00:01,538 --> 00:00:05,877
+Name, file number, gender, and preferred physician are required.
+
+3
+00:00:05,877 --> 00:00:11,646
+Each file number must be unique, so agree a numbering convention with your team before you start.
+

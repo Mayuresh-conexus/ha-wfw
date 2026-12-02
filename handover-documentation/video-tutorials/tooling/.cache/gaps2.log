@@ -1,0 +1,25 @@
+== 2
+✔ 02-users-roles-account  79.4s
+== 3
+  dry 3: action 8.0s / voice 5.4s  <-- 2.6s silent
+  dry 5: action 10.8s / voice 10.1s  <-- 0.7s silent
+  dry 10: action 6.2s / voice 4.4s  <-- 1.8s silent
+✔ 03-programmes-projects  63.9s
+== 4
+  dry 5: action 10.0s / voice 9.4s  <-- 0.5s silent
+  dry 9: action 9.7s / voice 8.7s  <-- 1.0s silent
+✔ 04-clinical-reference-data  62.9s
+== 5
+  dry 9: action 18.3s / voice 13.5s  <-- 4.9s silent
+✔ 05-triage-questionnaire  76.2s
+== 6
+  dry 8: action 10.5s / voice 8.9s  <-- 1.6s silent
+  dry 10: action 8.2s / voice 5.4s  <-- 2.8s silent
+✔ 06-patients  68.8s
+== 7
+  dry 6: action 10.6s / voice 9.1s  <-- 1.4s silent
+  dry 9: action 11.5s / voice 10.1s  <-- 1.5s silent
+  name: 'TimeoutError'
+== 8
+  dry 2: action 6.2s / voice 5.6s  <-- 0.5s silent
+✔ 08-video-consultations  40.8s

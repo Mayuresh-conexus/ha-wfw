@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:06,983
+A final word on all reference data: if something is no longer needed, set it to Inactive instead of deleting it.
+
+2
+00:00:06,983 --> 00:00:12,295
+Deleting can break the records that already point to it, and it can’t be undone from the panel.
+

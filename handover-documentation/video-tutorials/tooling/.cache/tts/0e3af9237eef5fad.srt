@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,641
+A record is a single clinical encounter with a patient.
+
+2
+00:00:03,641 --> 00:00:11,105
+This is where the daily clinical work happens: volunteers submit records from the field, and doctors and GPs review them here.
+

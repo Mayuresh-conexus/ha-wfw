@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:04,639
+Every list screen in the system works the same way, so let’s learn it once.
+
+2
+00:00:04,639 --> 00:00:06,141
+Here’s Specialities.
+

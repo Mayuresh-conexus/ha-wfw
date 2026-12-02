@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:04,495
+For security, sign-in is limited to five attempts every ten minutes.
+
+2
+00:00:04,495 --> 00:00:08,737
+If you ever forget your password, the reset link emails you a new one.
+

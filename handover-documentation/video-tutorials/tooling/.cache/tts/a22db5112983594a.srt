@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,730
+On the left is the sidebar.
+
+2
+00:00:01,730 --> 00:00:07,920
+It lists every area you can access, and the number beside each one tells you how many items it holds.
+
+3
+00:00:07,920 --> 00:00:11,586
+What you see depends on your role, which we’ll cover in the next video.
+

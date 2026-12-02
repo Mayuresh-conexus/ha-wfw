@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,129
+That’s the tour.
+
+2
+00:00:01,129 --> 00:00:04,362
+Next up, users, roles, and your account.
+
+3
+00:00:04,362 --> 00:00:08,954
+Before anyone else can work in the system, they need an account and the right role.
+

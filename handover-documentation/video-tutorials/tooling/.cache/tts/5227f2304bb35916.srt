@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,461
+Open the Prescriptions tab, and click New record prescription.
+
+2
+00:00:03,461 --> 00:00:05,697
+A short form opens in a pop-up.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,983
+Welcome to HealthApp Admin.
+
+2
+00:00:01,983 --> 00:00:10,649
+In this short series, you’ll learn how to run the whole platform, from setting up a programme, to reviewing clinical records and booking video consultations.
+
+3
+00:00:10,649 --> 00:00:14,062
+This first video is a quick tour, so you know your way around.
+

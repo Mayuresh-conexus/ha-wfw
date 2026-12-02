@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,487
+Questions form a branching questionnaire.
+
+2
+00:00:02,487 --> 00:00:10,649
+The answer a patient gives decides which question comes next, so a volunteer with no clinical training can carry out a structured triage in the field.
+

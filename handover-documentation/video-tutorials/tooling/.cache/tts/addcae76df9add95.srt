@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:03,137
+This is the Operations Console, your home screen.
+
+2
+00:00:03,137 --> 00:00:11,490
+The overview cards show live figures, like total patients, new registrations, active projects, scheduled calls, and the size of your care team.
+
+3
+00:00:11,490 --> 00:00:14,411
+They refresh on their own, so there’s no need to reload.
+

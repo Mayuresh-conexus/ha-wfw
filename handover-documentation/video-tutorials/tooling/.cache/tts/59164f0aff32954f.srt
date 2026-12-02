@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:03,870
+Add contact details and date of birth, then the patient’s gender.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,413
+Changes take effect immediately for everyone with that role.
+
+2
+00:00:03,413 --> 00:00:08,569
+To be safe, create a new role, move one person across, and test it first.
+

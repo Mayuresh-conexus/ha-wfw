@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,358
+Let’s add a GP.
+
+2
+00:00:01,358 --> 00:00:05,925
+Click New user, then enter their name, email address, and mobile number.
+
+3
+00:00:05,925 --> 00:00:10,384
+The email address is what they’ll sign in with, so it’s worth double-checking.
+

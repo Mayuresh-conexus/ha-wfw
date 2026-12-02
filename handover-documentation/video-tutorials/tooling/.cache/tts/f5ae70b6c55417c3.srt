@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,252
+One habit worth building early: set things to Inactive, rather than deleting them.
+
+2
+00:00:05,252 --> 00:00:10,889
+Inactive items disappear from selection lists, but the records that already use them keep working.
+

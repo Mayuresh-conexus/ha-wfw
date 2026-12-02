@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:06,189
+On Prescriptions, add the medicine name, dosage, how often to take it, and any instructions for the patient.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,925
+Symptoms are grouped by body section, such as head and face, or chest and respiratory.
+
+2
+00:00:05,925 --> 00:00:12,307
+Body sections don’t appear in the sidebar; you’ll find them at the address slash admin slash body sections.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:04,314
+Leave Active Status switched on, so they can sign in, and click Create.
+
+2
+00:00:04,314 --> 00:00:09,423
+As it saves, the system checks the password against known data breaches, so this can take a moment.
+

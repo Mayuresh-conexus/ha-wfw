@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,391
+Asha now appears in the patient list.
+
+2
+00:00:02,391 --> 00:00:05,372
+Searching by her file number finds her instantly.
+

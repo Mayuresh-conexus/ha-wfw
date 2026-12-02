@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,887
+Next, a field volunteer.
+
+2
+00:00:01,887 --> 00:00:07,043
+The form is the same, but for volunteers we also link the doctor or GP they work with.
+
+3
+00:00:07,043 --> 00:00:15,516
+We’ll enter Ravi Kulkarni’s name, email, mobile number, and a starting password, which he can change from his profile after signing in.
+

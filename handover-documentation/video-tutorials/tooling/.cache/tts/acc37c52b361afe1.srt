@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:02,860
+When someone leaves, don’t delete their account.
+
+2
+00:00:02,860 --> 00:00:05,937
+Open it and switch Active Status off instead.
+
+3
+00:00:05,937 --> 00:00:11,682
+That blocks access immediately, while keeping their name against the records and comments they created.
+

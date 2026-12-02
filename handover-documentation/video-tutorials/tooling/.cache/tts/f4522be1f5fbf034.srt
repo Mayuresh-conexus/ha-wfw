@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,463
+Leave the status Active, and create it.
+
+2
+00:00:02,463 --> 00:00:05,973
+The question is saved, ready to be linked from an earlier one.
+

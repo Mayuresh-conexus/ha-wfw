@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:06,899
+Next, we’ll open a clinical record for Asha, where her details, documents and history all come together.
+

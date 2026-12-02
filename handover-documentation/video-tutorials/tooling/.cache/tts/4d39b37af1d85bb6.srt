@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:01,766
+Write the question in the editor.
+
+2
+00:00:01,766 --> 00:00:04,831
+You can use bold, lists, and links if you need them.
+

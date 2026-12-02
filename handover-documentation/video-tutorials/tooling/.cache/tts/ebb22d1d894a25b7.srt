@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,451
+Open Asha’s record from the Records list.
+
+2
+00:00:02,451 --> 00:00:05,588
+It opens with everything we added in the previous video.
+

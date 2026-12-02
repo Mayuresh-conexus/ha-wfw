@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:01,396
+Next, the team.
+
+2
+00:00:01,396 --> 00:00:04,507
+Doctors slash GP accepts several people.
+
+3
+00:00:04,507 --> 00:00:09,014
+We’ll add Doctor Meera Joshi, the GP we created in the previous video.
+

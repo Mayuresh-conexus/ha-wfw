@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:03,810
+Test results can be typed in, and the original document attached.
+
+2
+00:00:03,810 --> 00:00:07,331
+Drag a file onto the box, or click Browse to pick one.
+
+3
+00:00:07,331 --> 00:00:10,997
+Images and PDFs up to five megabytes are accepted.
+

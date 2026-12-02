@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,872
+At the top right, New creates an item.
+
+2
+00:00:02,872 --> 00:00:09,603
+The search box filters as you type, the funnel opens filters, and the columns button lets you show or hide columns.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,620
+Each row has Edit and Delete actions.
+
+2
+00:00:02,620 --> 00:00:10,408
+Simpler areas like this one open a quick pop-up, while larger ones, such as patients and records, open a full page.
+

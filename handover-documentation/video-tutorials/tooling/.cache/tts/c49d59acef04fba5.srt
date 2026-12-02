@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,353
+Programmes and projects are the backbone of HealthApp.
+
+2
+00:00:03,353 --> 00:00:08,617
+Patients, clinical records, and the volunteers’ work all attach to them, so they’re set up first.
+

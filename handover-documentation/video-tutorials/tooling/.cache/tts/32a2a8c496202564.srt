@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,408
+Add the medicine name, the dosage, how often to take it, and any instructions for the patient.
+
+2
+00:00:05,408 --> 00:00:10,709
+Then click Create, and the prescription is listed on the record, for the whole care team to see.
+

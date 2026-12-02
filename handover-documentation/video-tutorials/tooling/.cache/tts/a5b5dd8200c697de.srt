@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,052
+Each medicine is linked to one or more symptoms.
+
+2
+00:00:03,052 --> 00:00:09,086
+That link is what lets the system suggest relevant medicines when a clinician reviews a record for those symptoms.
+

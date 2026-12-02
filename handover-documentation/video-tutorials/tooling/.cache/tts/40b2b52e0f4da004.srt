@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:08,605
+Reference data is the vocabulary the rest of HealthApp uses: medical specialities, body sections, symptoms, and the medicine catalogue.
+
+2
+00:00:08,605 --> 00:00:13,281
+Set it up once, and every form, questionnaire and record draws on it.
+

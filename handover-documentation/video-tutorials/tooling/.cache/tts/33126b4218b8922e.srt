@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:06,406
+Pick the date, then the start and end time, and give the call a room name, so it’s easy to identify later.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,317
+Opening a role shows its permissions, grouped by area.
+
+2
+00:00:03,317 --> 00:00:10,685
+For each area you can allow view, create, update, delete and more, and Select all grants everything in that group.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,137
+Click New record, and start by choosing the patient.
+
+2
+00:00:03,137 --> 00:00:05,144
+It’s the only required field.
+

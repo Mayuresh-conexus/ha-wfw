@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,733
+Add a record type, free-text notes, and any attachments, such as scans or lab reports.
+
+2
+00:00:05,733 --> 00:00:07,187
+Then click Create.
+

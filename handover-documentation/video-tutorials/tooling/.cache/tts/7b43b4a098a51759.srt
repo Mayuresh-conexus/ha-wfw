@@ -1,0 +1,16 @@
+1
+00:00:00,050 --> 00:00:02,632
+Here’s the flow we’ll build for Chronic Cough.
+
+2
+00:00:02,632 --> 00:00:05,865
+First, we ask how long the cough has lasted.
+
+3
+00:00:05,865 --> 00:00:08,221
+Less than three weeks ends the flow.
+
+4
+00:00:08,221 --> 00:00:12,391
+More than three weeks leads to a second question, about coughing up blood.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:03,990
+Status tells everyone what needs to happen next, so keep it current.
+
+2
+00:00:03,990 --> 00:00:11,201
+The options run from Normal and Critical, through Medicine Prescribed and Required Additional Reports, to Treatment Complete.
+

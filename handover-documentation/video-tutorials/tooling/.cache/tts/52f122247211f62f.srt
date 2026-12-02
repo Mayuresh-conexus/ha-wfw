@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:02,067
+Set an initial password.
+
+2
+00:00:02,067 --> 00:00:08,052
+It must be at least twelve characters, with upper and lower case letters, a number, and a symbol.
+
+3
+00:00:08,052 --> 00:00:11,887
+Passwords that appear in public data breaches are rejected too.
+

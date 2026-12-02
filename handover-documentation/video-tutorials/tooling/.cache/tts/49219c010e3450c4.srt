@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:02,548
+Choosing a patient loads the Patient Summary.
+
+2
+00:00:02,548 --> 00:00:07,848
+Open it to see their details and uploaded documents, so their history is to hand while you work.
+

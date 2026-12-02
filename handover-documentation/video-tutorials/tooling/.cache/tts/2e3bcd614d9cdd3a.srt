@@ -1,0 +1,12 @@
+1
+00:00:00,050 --> 00:00:02,764
+Now the most important field: Roles.
+
+2
+00:00:02,764 --> 00:00:05,997
+This decides everything the person can see and do.
+
+3
+00:00:05,997 --> 00:00:07,452
+We’ll choose GP.
+

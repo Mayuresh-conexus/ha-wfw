@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:06,754
+Patients are usually registered by volunteers on the mobile app, but you can add, review and correct them here too.
+
+2
+00:00:06,754 --> 00:00:10,396
+In this video, we’ll register a patient from start to finish.
+

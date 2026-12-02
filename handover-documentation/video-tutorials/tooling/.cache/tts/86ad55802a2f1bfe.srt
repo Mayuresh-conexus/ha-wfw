@@ -1,0 +1,8 @@
+1
+00:00:00,050 --> 00:00:05,913
+Choose the volunteer role, then use Doctors slash GP to link Ravi to Doctor Meera Joshi.
+
+2
+00:00:05,913 --> 00:00:09,278
+She’s the clinician who’ll review the patients he registers.
+

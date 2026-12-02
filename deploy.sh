@@ -15,6 +15,11 @@
 #   BRANCH=staging PHP_BIN=/opt/alt/php82/usr/bin/php bash deploy.sh
 #   SKIP_MIGRATE=1 bash deploy.sh
 # =============================================================================
+
+# The whole script is wrapped in { ... } so bash reads it fully before running.
+# (git pull can rewrite this file mid-deploy; without this, bash would execute
+# a mix of the old and new versions.)
+{
 set -euo pipefail
 
 BRANCH="${BRANCH:-staging}"
@@ -122,7 +127,10 @@ log "Code: $OLD_COMMIT -> $NEW_COMMIT"
 restore_keep_files
 
 # ---- 3. PHP dependencies ----------------------------------------------------
-"$COMPOSER_BIN" install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+# --no-scripts: Hostinger disables proc_open, which Composer needs to run its
+# post-install scripts. We run the same Laravel step (package:discover) directly.
+"$COMPOSER_BIN" install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress --no-scripts
+"$PHP_BIN" artisan package:discover --ansi
 
 # ---- 4. Database migrations -------------------------------------------------
 if [ "${SKIP_MIGRATE:-0}" != "1" ]; then
@@ -150,3 +158,5 @@ chmod -R ug+rwX storage bootstrap/cache 2>/dev/null || true
 MAINTENANCE_ON=0
 
 log "===== Deploy finished OK ($NEW_COMMIT) ====="
+exit 0
+}

@@ -25,8 +25,9 @@
 
     <h3>What is kept</h3>
     <ul>
-        <li>Patient records you created are part of the patients' medical history. They are kept for
-            {{ config('legal.retention') }} so doctors can continue care, and are no longer linked to your account for
+        <li>Patient records you created are part of the patients' medical history. They are kept
+            @if (config('legal.retention')) for {{ config('legal.retention') }} @else only as long as needed @endif
+            so doctors can continue care, and are no longer linked to your account for
             any other use.</li>
         <li>Information we must keep by law.</li>
     </ul>

@@ -74,8 +74,12 @@
 
     <h2>6. How long we keep data</h2>
     <p>
-        We keep patient records for {{ config('legal.retention') }} after the last visit, or longer if the law requires it,
-        so doctors can follow up. Volunteer accounts are kept while the volunteer is active and deleted on request,
+        @if (config('legal.retention'))
+            We keep patient records for {{ config('legal.retention') }} after the last visit, or longer if the law requires it,
+            so doctors can follow up.
+        @else
+            We keep patient records only as long as needed so doctors can follow up, and as long as the law requires.
+        @endif Volunteer accounts are kept while the volunteer is active and deleted on request,
         as explained on the <a href="{{ route('legal.deletion') }}">Account &amp; Data Deletion</a> page.
     </p>
 
@@ -84,6 +88,10 @@
         Patients and volunteers can ask to see, correct or delete their personal data, or to object to its use.
         Email <a href="mailto:{{ config('legal.support_email') }}">{{ config('legal.support_email') }}</a>. We answer within
         {{ config('legal.response_days') }} days. We may need to confirm your identity first.
+    </p>
+    <p>
+        If you are unhappy with how we handle your data, you can complain to the data protection authority in your
+        country. In the UK this is the Information Commissioner's Office (<a href="https://ico.org.uk">ico.org.uk</a>).
     </p>
 
     <h2>8. Children</h2>
